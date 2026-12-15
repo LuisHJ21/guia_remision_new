@@ -1,0 +1,7 @@
+config/.env
+config/.env.development
+config/.env.production
+vendor/
+logs/*.log
+storage/xml/
+storage/firmas/

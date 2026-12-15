@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de usuario · Guías de Remisión Electrónicas</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  :root { --ink:#0f2f52; --blue:#1d5f9e; --tint:#eef4fa; --line:#d5dde6; --text:#1e293b; --muted:#5b6778; --amber:#fff7e6; --amberline:#f0c36d; --green:#e9f7ef; --greenline:#7cc49a; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--text); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { color: var(--ink); line-height: 1.2; break-after: avoid; }
+  h2 { font-size: 17pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid var(--ink); }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  section.cap { margin-top: 9mm; }
+  section.cap:first-of-type { break-before: page; margin-top: 0; }
+  b, strong { color: var(--ink); }
+  .ui { font-weight: 600; color: var(--blue); white-space: nowrap; }
+  kbd { font-family: Consolas, monospace; font-size: 9pt; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 1.5mm; background: #f8fafc; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  th { background: var(--tint); color: var(--ink); text-align: left; font-weight: 600; }
+  th, td { border: 1px solid var(--line); padding: 1.6mm 2.2mm; vertical-align: top; }
+  .nota, .ojo, .ok { border-left: 4px solid var(--blue); background: var(--tint); padding: 2.5mm 3.5mm; margin: 3mm 0; break-inside: avoid; }
+  .ojo { border-color: var(--amberline); background: var(--amber); }
+  .ok { border-color: var(--greenline); background: var(--green); }
+  .nota b:first-child, .ojo b:first-child, .ok b:first-child { display: block; margin-bottom: 0.8mm; }
+  .pasos { counter-reset: p; list-style: none; padding: 0; }
+  .pasos > li { counter-increment: p; position: relative; padding-left: 10mm; margin-bottom: 2.5mm; }
+  .pasos > li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+  .flujo { display: flex; gap: 2mm; align-items: stretch; margin: 4mm 0; break-inside: avoid; }
+  .flujo div { flex: 1; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 2mm; padding: 2.5mm; font-size: 9pt; }
+  .flujo div b { display: block; font-size: 10pt; margin-bottom: 1mm; }
+  .flujo span { align-self: center; color: var(--muted); font-size: 14pt; }
+  .badge { display: inline-block; font-size: 8.5pt; font-weight: 600; border-radius: 10px; padding: 0.2mm 2.2mm; white-space: nowrap; }
+  .b-gris { background: #eef1f4; color: #334155; } .b-amb { background: #fdf0d5; color: #8a5a00; } .b-ver { background: #ddf3e5; color: #166534; } .b-roj { background: #fde4e7; color: #9f1239; } .b-dev { background: #fbbf24; color: #451a03; }
+  /* Portada */
+  .portada { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .portada .banda { background: var(--ink); color: #fff; padding: 14mm 12mm; border-radius: 3mm; }
+  .portada .banda small { letter-spacing: 0.15em; text-transform: uppercase; color: #b9cde3; font-size: 9pt; }
+  .portada h1 { color: #fff; font-size: 30pt; margin: 4mm 0 3mm; }
+  .portada .banda p { color: #d7e3f0; font-size: 12pt; margin: 0; }
+  .indice { columns: 2; column-gap: 10mm; font-size: 10.5pt; padding-left: 5mm; }
+  .indice li { break-inside: avoid; }
+  figure { margin: 4mm 0; text-align: center; break-inside: avoid; }
+  figure img { border: 1px solid var(--line); border-radius: 2mm; max-height: 95mm; object-fit: contain; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; }
+  .pie { color: var(--muted); font-size: 9pt; border-top: 1px solid var(--line); padding-top: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="banda">
+    <small>Manual de usuario</small>
+    <h1>Guías de Remisión Electrónicas</h1>
+    <p>Emisión de la guía remitente (09) y de la guía transportista (31), y su envío a SUNAT</p>
+  </div>
+  <div>
+    <h3>Contenido</h3>
+    <ol class="indice">
+      <li>Conceptos básicos</li>
+      <li>Ingreso al sistema</li>
+      <li>La pantalla principal</li>
+      <li>Registrar una guía paso a paso</li>
+      <li>Guardar la guía</li>
+      <li>Vista previa, impresión y PDF</li>
+      <li>Enviar a SUNAT y consultar el ticket</li>
+      <li>Historial: buscar, ver y editar guías</li>
+      <li>Atajos y ayudas del formulario</li>
+    </ol>
+  </div>
+  <p class="pie">Las imágenes usan una empresa y datos ficticios. Este manual describe el uso del aplicativo desde el navegador. Para la instalación y la configuración técnica, consulte el README del proyecto.</p>
+</div>
+
+<!-- 1 -->
+<section class="cap">
+  <h2>1. Conceptos básicos</h2>
+  <p>La <b>guía de remisión electrónica (GRE)</b> es el documento que sustenta el traslado de bienes. SUNAT la exige antes de que los bienes salgan. El aplicativo permite emitir dos tipos:</p>
+  <table>
+    <tr><th style="width:28%">Tipo</th><th>Cuándo se usa</th></tr>
+    <tr><td><b>Guía remitente (09)</b></td><td>La emite <b>el dueño de los bienes</b> (el que los vende, compra, traslada entre sus locales, exporta, etc.). Indica si el transporte es público (una empresa de transporte) o privado (vehículo propio).</td></tr>
+    <tr><td><b>Guía transportista (31)</b></td><td>La emite <b>la empresa de transporte</b> que traslada bienes de un tercero (el remitente). Siempre lleva vehículo y conductor.</td></tr>
+  </table>
+
+  <h3>El recorrido de una guía</h3>
+  <div class="flujo">
+    <div><b>1. Registrar</b>Se llenan los datos del formulario.</div><span>›</span>
+    <div><b>2. Guardar</b>La guía recibe su número (serie-correlativo).</div><span>›</span>
+    <div><b>3. Revisar</b>Se ve la vista previa tal como se imprimirá.</div><span>›</span>
+    <div><b>4. Enviar a SUNAT</b>Se firma y se envía; SUNAT devuelve un ticket.</div><span>›</span>
+    <div><b>5. Aceptada</b>Se obtiene la constancia (CDR) y el código QR.</div>
+  </div>
+
+  <h3>Estados de una guía</h3>
+  <table>
+    <tr><th style="width:30%">Estado</th><th>Significado</th><th style="width:22%">¿Se puede editar?</th></tr>
+    <tr><td><span class="badge b-gris">Nueva</span></td><td>Formulario en blanco; todavía no existe en el sistema.</td><td>Sí</td></tr>
+    <tr><td><span class="badge b-gris">Guardada · no enviada</span></td><td>Ya tiene número, pero SUNAT aún no la conoce.</td><td>Sí</td></tr>
+    <tr><td><span class="badge b-amb">Ticket pendiente</span></td><td>Se envió a SUNAT y se espera su respuesta.</td><td>No</td></tr>
+    <tr><td><span class="badge b-ver">Aceptada por SUNAT</span></td><td>Válida. Ya tiene CDR y código QR.</td><td>No</td></tr>
+    <tr><td><span class="badge b-roj">Rechazada por SUNAT</span></td><td>SUNAT encontró un error. La guía vuelve a quedar editable para corregirla y reenviarla.</td><td>Sí</td></tr>
+  </table>
+</section>
+
+<!-- 2 -->
+<section class="cap">
+  <h2>2. Ingreso al sistema</h2>
+  <ol class="pasos">
+    <li>Abra el aplicativo en el navegador con la dirección que le dio el área de sistemas.</li>
+    <li>En <span class="ui">Empresa</span> elija la empresa con la que va a emitir. El sistema recuerda la última que usó.</li>
+    <li>Escriba su <span class="ui">Usuario</span> y su <span class="ui">Contraseña</span>. El ícono del ojo muestra u oculta la contraseña para revisar lo escrito.</li>
+    <li>Pulse <span class="ui">Ingresar</span>.</li>
+  </ol>
+  <figure><img src="img/01-login.png" style="width:45%" alt=""><figcaption>Figura 1. Pantalla de ingreso.</figcaption></figure>
+
+  <div class="nota"><b>Una empresa por sesión</b>Todas las guías que emita se registran a nombre de la empresa elegida al ingresar. Para trabajar con otra empresa, cierre sesión y vuelva a ingresar eligiéndola.</div>
+  <div class="ojo"><b>“Su sesión caducó”</b>Por seguridad, la sesión dura un tiempo limitado. Si aparece este aviso, vuelva a ingresar. Si estaba llenando una guía, el formulario se conserva como borrador (vea el capítulo 9).</div>
+
+  <h3>Cerrar sesión</h3>
+  <p>Pulse su nombre (o sus iniciales) en la esquina superior derecha y elija <span class="ui">Cerrar sesión</span>. Los datos que no haya guardado en el formulario se pierden.</p>
+</section>
+
+<!-- 3 -->
+<section class="cap">
+  <h2>3. La pantalla principal</h2>
+  <p>Al ingresar se abre directamente el formulario de una guía nueva. La pantalla tiene tres zonas:</p>
+  <figure><img src="img/02-principal.png" style="width:100%" alt=""><figcaption>Figura 2. Pantalla principal con una guía nueva. A la derecha, el resumen con los datos pendientes.</figcaption></figure>
+
+
+  <h3>Cabecera (franja azul superior)</h3>
+  <ul>
+    <li><b>Logo, nombre y RUC</b> de la empresa con la que ingresó.</li>
+    <li>Si aparece la insignia <span class="badge b-dev">Desarrollo</span>, el sistema está en modo de prueba: las guías <b>no llegan a SUNAT</b> y no tienen validez. En el sistema real esa insignia no aparece.</li>
+    <li>Las pestañas <span class="ui">Remitente</span> y <span class="ui">Transportista</span> cambian el tipo de guía que va a emitir.</li>
+    <li>Su nombre, con el menú para cerrar sesión.</li>
+  </ul>
+
+  <h3>Título y acciones</h3>
+  <ul>
+    <li>El título indica el tipo de guía y, junto a él, su <b>estado</b> (Nueva, Guardada, etc.). Si hay cambios sin guardar, aparece además <span class="badge b-amb">Cambios sin guardar</span>.</li>
+    <li><span class="ui">Historial</span> abre la lista de sus guías (capítulo 8).</li>
+    <li><span class="ui">Nueva guía</span> limpia el formulario para empezar otra.</li>
+  </ul>
+
+  <h3>Formulario y resumen</h3>
+  <p>El formulario se divide en secciones (Datos de la guía, Participantes, Bienes, etc.). En pantallas anchas, a la derecha está el <b>Resumen de la guía</b>:</p>
+  <ul>
+    <li>Lista cada sección con una marca: completa, pendiente o con errores.</li>
+    <li>Al pulsar una sección, la pantalla salta a ella y pone el cursor en el primer dato que falta.</li>
+    <li>Abajo están los botones <span class="ui">Vista previa</span> y <span class="ui">Guardar guía</span>.</li>
+  </ul>
+  <p>En el celular, el resumen se reemplaza por una barra fija en la parte inferior con los mismos botones.</p>
+  <div class="nota"><b>Campos obligatorios</b>Los datos con asterisco (<b>*</b>) son obligatorios. Algunos solo se piden en ciertos casos (por ejemplo, la fecha de entrega al transportista solo en transporte público). El formulario muestra u oculta los campos según lo que vaya eligiendo.</div>
+</section>
+
+<!-- 4 -->
+<section class="cap">
+  <h2>4. Registrar una guía paso a paso</h2>
+  <p>Elija primero en la cabecera si es una guía <b>Remitente</b> o <b>Transportista</b>. Luego complete las secciones en orden.</p>
+
+  <h3>4.1 Datos de la guía</h3>
+  <ul>
+    <li><span class="ui">Serie</span>: elija la serie. El número correlativo lo asigna el sistema al guardar.</li>
+    <li><span class="ui">Fecha y hora de emisión</span>: se llena sola. Si no la cambia, al guardar se toma la hora del momento.</li>
+    <li><span class="ui">Motivo de traslado</span> (solo remitente): Venta, Compra, Traslado entre establecimientos, Importación, Exportación, Otros, etc. Con <b>Otros</b> se pide además la descripción del motivo.</li>
+    <li><span class="ui">Modalidad de transporte</span> (solo remitente):
+      <ul>
+        <li><b>Público</b>: lo traslada una empresa de transporte. Se pide el transportista; el vehículo y el conductor son opcionales.</li>
+        <li><b>Privado</b>: se usa un vehículo propio. Se piden el vehículo y el conductor.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>4.2 Participantes</h3>
+  <ul>
+    <li><b>Guía remitente</b>: el <span class="ui">Cliente</span> (opcional) y el <span class="ui">Destinatario</span>, que recibe los bienes. En una compra, el destinatario aparece como “proveedor”.</li>
+    <li><b>Guía transportista</b>: el <span class="ui">Remitente</span> (dueño de los bienes) y el <span class="ui">Destinatario</span>.</li>
+  </ul>
+  <p>Para buscar a una persona o empresa, escriba parte de su nombre o su número de documento y elíjala de la lista. Si no aparece en la lista, solicite su registro al área de sistemas.</p>
+  <p>Al elegir el destinatario o el cliente, su dirección puede usarse como punto de llegada o de partida.</p>
+
+  <h3>4.3 Documento relacionado</h3>
+  <p>Active el interruptor si el traslado se sustenta en una factura, boleta, DAM u otro documento. Indique el tipo, la serie-número y el RUC del emisor. Si no hay documento, déjelo desactivado.</p>
+
+  <h3>4.4 Bienes a trasladar</h3>
+  <p>Agregue una fila por cada bien con: <span class="ui">Código</span>, <span class="ui">Descripción</span>, <span class="ui">Bultos</span>, <span class="ui">Cantidad / peso</span> y su unidad de medida. La unidad de los bultos es opcional. Use <span class="ui">Agregar bien</span> para sumar filas; abajo se ven los totales de bultos y cantidad.</p>
+  <figure><img src="img/07-bienes.png" style="width:85%" alt=""><figcaption>Figura 3. Sección Bienes a trasladar con dos bienes.</figcaption></figure>
+
+  <ul>
+    <li>En <b>importación o exportación</b> cada bien necesita el número de <b>DAM o DS</b> en el formato <b>serie/aduana-año-régimen-número</b> (por ejemplo, <b>1/123-2024-10-123456</b>).</li>
+    <li>Al quitar un bien aparece un aviso con <span class="ui">Deshacer</span> durante unos segundos, por si lo quitó por error.</li>
+  </ul>
+</section>
+
+<section class="cap">
+  <h3 style="margin-top:0">4.5 Datos del traslado</h3>
+  <ul>
+    <li><span class="ui">Fecha de inicio de traslado</span>: no puede ser anterior a la emisión.</li>
+    <li><span class="ui">Entrega al transportista</span>: solo en transporte público y cuando el motivo no es Venta.</li>
+    <li><span class="ui">Peso bruto total</span> y su unidad: kilogramos o toneladas.</li>
+    <li><span class="ui">Puerto</span>: solo si el traslado es hacia o desde un puerto. Al elegirlo aparecen el <b>N° de contenedor</b> y el <b>N° de precinto</b>.</li>
+  </ul>
+
+  <h3>4.6 Transportista y vehículo</h3>
+  <ul>
+    <li><b>Transporte público</b>: elija el <span class="ui">Transportista</span> (obligatorio). Los datos del vehículo son opcionales.</li>
+    <li><b>Transporte privado o guía transportista</b>: indique la <span class="ui">Placa del vehículo</span> (obligatoria), la marca y el <span class="ui">Registro MTC</span> si lo tiene.</li>
+    <li>Si el vehículo lleva carreta o semirremolque, pulse <span class="ui">Agregar carreta</span> e indique su placa y su registro MTC.</li>
+  </ul>
+
+  <h3>4.7 Conductor</h3>
+  <p>Si su instalación tiene el maestro de conductores, use <span class="ui">Buscar en el maestro de conductores</span>: al elegir uno se completan solos el documento, la licencia, los nombres y los apellidos. Si el conductor no está en la lista, o la lista no aparece, escriba los datos a mano:</p>
+  <ul>
+    <li>Tipo y número de documento.</li>
+    <li>Licencia de conducir.</li>
+    <li>Nombres y apellidos.</li>
+  </ul>
+  <figure><img src="img/09-conductor.png" style="width:85%" alt=""><figcaption>Figura 4. Conductor elegido del maestro: los datos se completan solos.</figcaption></figure>
+
+
+  <h3>4.8 Punto de partida y llegada</h3>
+  <p>Para cada punto elija el <span class="ui">Ubigeo</span> y escriba la <span class="ui">Dirección</span>:</p>
+  <ul>
+    <li>Para el ubigeo, escriba el nombre del distrito y elíjalo de la lista.</li>
+    <li>En exportación, el punto de llegada puede estar en el extranjero.</li>
+  </ul>
+
+  <h3>4.9 Observaciones</h3>
+  <p>Texto libre opcional que se imprime en la guía.</p>
+</section>
+
+<!-- 5 -->
+<section class="cap">
+  <h2>5. Guardar la guía</h2>
+  <ol class="pasos">
+    <li>Pulse <span class="ui">Guardar guía</span> (o <kbd>Ctrl</kbd> + <kbd>S</kbd>).</li>
+    <li>Si falta algún dato, la guía <b>no se guarda</b>: los campos con problemas se marcan en rojo, junto con un mensaje que explica qué corregir, y la pantalla salta al primero de ellos.</li>
+    <li>Si todo está correcto, aparece el aviso <b>“Guía registrada”</b> con el número asignado. El estado cambia a <span class="badge b-gris">Guardada · no enviada</span>.</li>
+  </ol>
+  <figure><img src="img/03-validacion.png" style="width:100%" alt=""><figcaption>Figura 5. Al guardar con datos faltantes: campos en rojo, errores por sección y aviso arriba.</figcaption></figure>
+  <p>Mientras la guía no se envíe a SUNAT puede seguir cambiándola. Cada vez que guarde verá el aviso <b>“Guía actualizada”</b>.</p>
+  <div class="ojo"><b>Guardar no es enviar</b>Una guía guardada todavía no es válida para SUNAT. Después de guardar, el botón principal cambia a <span class="ui">Revisar y enviar a SUNAT</span>, para recordarle el último paso.</div>
+</section>
+
+<!-- 6 -->
+<section>
+  <h2 style="margin-top:8mm">6. Vista previa, impresión y PDF</h2>
+  <p>Pulse <span class="ui">Vista previa</span> (o <span class="ui">Revisar y enviar a SUNAT</span>) para ver la guía tal como se imprimirá. Desde esa ventana puede:</p>
+  <ul>
+    <li><span class="ui">Editar</span>: volver al formulario con la guía cargada (solo si aún no se envió).</li>
+    <li><span class="ui">Imprimir / PDF</span>: abre la ventana de impresión del navegador. Para obtener un archivo, elija la impresora <b>“Guardar como PDF”</b>.</li>
+    <li><span class="ui">Enviar a SUNAT</span> o <span class="ui">Consultar ticket</span>, según el estado (capítulo 7).</li>
+  </ul>
+  <p>Cuando la guía es aceptada, la impresión incluye el <b>código QR</b> de SUNAT.</p>
+  <figure><img src="img/05-vista-previa.png" style="width:100%" alt=""><figcaption>Figura 6. Vista previa de una guía guardada y aún no enviada.</figcaption></figure>
+
+</section>
+
+<!-- 7 -->
+<section class="cap">
+  <h2>7. Enviar a SUNAT y consultar el ticket</h2>
+  <ol class="pasos">
+    <li>Abra la vista previa de la guía guardada y revise que los datos sean correctos.</li>
+    <li>Pulse <span class="ui">Enviar a SUNAT</span>. El sistema genera el XML, lo firma con el certificado digital de la empresa y lo envía.</li>
+    <li>SUNAT responde con un <b>ticket</b>. Normalmente el sistema consulta enseguida el resultado y muestra el mensaje de SUNAT.</li>
+    <li>Si la respuesta aún no está lista, la guía queda en <span class="badge b-amb">Ticket pendiente</span>. Espere unos minutos, abra la guía y pulse <span class="ui">Consultar ticket</span>.</li>
+  </ol>
+
+  <h3>Resultados posibles</h3>
+  <table>
+    <tr><th style="width:26%">Resultado</th><th>Qué hacer</th></tr>
+    <tr><td><span class="badge b-ver">Aceptada</span></td><td>Nada más: la guía es válida. Imprímala o guárdela en PDF con su código QR.</td></tr>
+    <tr><td><span class="badge b-amb">Ticket pendiente</span></td><td>Vuelva a <span class="ui">Consultar ticket</span> más tarde. No envíe la guía otra vez.</td></tr>
+    <tr><td><span class="badge b-roj">Rechazada</span></td><td>Lea el motivo que indica SUNAT, corrija los datos en el formulario, guarde y vuelva a enviarla.</td></tr>
+  </table>
+  <div class="ojo"><b>Una guía enviada no se puede modificar</b>Una vez aceptada o con ticket pendiente, la guía queda bloqueada. Si hay un error en una guía aceptada, debe emitirse una guía nueva según el procedimiento de SUNAT.</div>
+</section>
+
+<!-- 8 -->
+<section>
+  <h2 style="margin-top:8mm">8. Historial: buscar, ver y editar guías</h2>
+  <p>Pulse <span class="ui">Historial</span> para abrir el panel lateral con las guías <b>registradas por su usuario</b> del tipo seleccionado (remitente o transportista).</p>
+  <ul>
+    <li>Busque por <b>número de guía</b> o por <b>destinatario</b>.</li>
+    <li>Filtre por estado con los botones <span class="ui">Todas</span>, <span class="ui">No enviadas</span>, <span class="ui">Con ticket</span> y <span class="ui">Aceptadas</span>; cada uno muestra cuántas guías hay.</li>
+    <li><span class="ui">Ver</span> abre la vista previa, para imprimir o enviar. En las guías con ticket pendiente el botón dice <span class="ui">Ver / ticket</span>.</li>
+    <li><span class="ui">Editar</span> carga la guía en el formulario. Solo está disponible si la guía no se envió.</li>
+    <li>El botón de recargar actualiza la lista.</li>
+  </ul>
+  <figure><img src="img/04-historial.png" style="width:100%" alt=""><figcaption>Figura 7. Historial de guías con sus estados.</figcaption></figure>
+
+</section>
+
+<!-- 9 -->
+<section class="cap">
+  <h2>9. Atajos y ayudas del formulario</h2>
+  <table>
+    <tr><th style="width:34%">Acción</th><th>Cómo</th></tr>
+    <tr><td>Guardar la guía</td><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td></tr>
+    <tr><td>Pasar al siguiente campo</td><td><kbd>Enter</kbd> o <kbd>Tab</kbd></td></tr>
+    <tr><td>Abrir una lista de búsqueda</td><td>Escriba para filtrar; use las flechas <kbd>↑</kbd> <kbd>↓</kbd> y <kbd>Enter</kbd> para elegir; <kbd>Esc</kbd> la cierra.</td></tr>
+    <tr><td>Ir a lo que falta</td><td>Pulse una sección del <b>Resumen de la guía</b>.</td></tr>
+    <tr><td>Deshacer al quitar un bien</td><td>Botón <span class="ui">Deshacer</span> del aviso que aparece abajo.</td></tr>
+  </table>
+
+  <h3>Borrador automático</h3>
+  <p>Mientras llena una guía, el sistema guarda una copia en su navegador. Si cierra la pestaña, recarga la página o cambia entre Remitente y Transportista, al volver verá el aviso <b>“Recuperamos el borrador que dejó sin guardar”</b>:</p>
+  <ul>
+    <li><span class="ui">Continuar</span> sigue con el borrador.</li>
+    <li><span class="ui">Descartar borrador</span> empieza de cero.</li>
+  </ul>
+  <div class="nota"><b>El borrador es solo de ese navegador</b>No se comparte con otros equipos ni con otros usuarios. No reemplaza al botón Guardar: una guía solo existe en el sistema cuando se guarda.</div>
+</section>
+
+
+</body>
+</html>

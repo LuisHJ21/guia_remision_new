@@ -1,0 +1,8 @@
+.claude/settings.local.json
+*.pfx
+*.p12
+*.pem
+*.key
+.env
+.env.*
+!.env.example

@@ -1,0 +1,22 @@
+{
+    "name": "guia-remision/api",
+    "description": "API REST de Guías de Remisión Electrónica (SUNAT)",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-oci8": "*",
+        "ext-curl": "*",
+        "ext-zip": "*",
+        "greenter/xmldsig": "^5.0",
+        "robrichards/xmlseclibs": "^3.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "test": "php tests/run.php",
+        "serve": "php -S localhost:8000 index.php"
+    }
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T23:40:00-05:00",
+  "title": "Design System: Guías de Remisión Electrónicas",
+  "extensions": {
+    "colorMeta": {
+      "harbor-ink": { "role": "primary", "displayName": "Harbor Ink", "canonical": "#0f2f52", "tonalRamp": ["#0a1f37", "#0f2f52", "#123f70", "#134f8e", "#1660ac", "#2675c4", "#b6d4f1", "#eef5fc"] },
+      "harbor-blue": { "role": "primary", "displayName": "Harbor Blue", "canonical": "#134f8e", "tonalRamp": ["#0a1f37", "#0f2f52", "#123f70", "#134f8e", "#1660ac", "#2675c4", "#b6d4f1", "#eef5fc"] },
+      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#eef2f7", "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#62748e", "#cbd5e1", "#e2e8f0", "#eef2f7"] },
+      "ok": { "role": "state", "displayName": "Ok", "canonical": "#047857" },
+      "pending": { "role": "state", "displayName": "Pending", "canonical": "#d97706" },
+      "fault": { "role": "state", "displayName": "Fault", "canonical": "#e11d48" }
+    },
+    "typographyMeta": {
+      "page-title": { "displayName": "Page title", "purpose": "Título de la página con su insignia de estado." },
+      "section-title": { "displayName": "Section title", "purpose": "Encabezado de cada sección del formulario." },
+      "label": { "displayName": "Label", "purpose": "Etiqueta de campo en caja normal; 13 px con mouse." },
+      "body-touch": { "displayName": "Body (touch)", "purpose": "Inputs y texto en pantallas táctiles." },
+      "body-pointer": { "displayName": "Body (pointer)", "purpose": "Inputs y texto con mouse y ≥640 px." },
+      "badge": { "displayName": "Badge", "purpose": "Estados y conteos con cifras tabulares." }
+    },
+    "shadows": [
+      { "name": "float", "value": "0 10px 30px -6px rgba(15,23,42,.22)", "purpose": "Desplegables, menú de usuario y avisos." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "desk", "value": "(pointer: fine) and (min-width: 40rem)" },
+      { "name": "short", "value": "(max-height: 30rem)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Acción principal: Guardar guía, Ingresar.",
+      "html": "<button class=\"ds-btn-primary\">Guardar guía</button>",
+      "css": ".ds-btn-primary{font:500 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;height:44px;padding:0 16px;border:0;border-radius:6px;background:#134f8e;color:#fff;cursor:pointer;transition:background-color .15s}.ds-btn-primary:hover{background:#123f70}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(38,117,196,.3)}.ds-btn-primary:active{background:#0f2f52}"
+    },
+    {
+      "name": "Secondary Button", "kind": "button", "refersTo": "button-secondary",
+      "description": "Acciones secundarias: Historial, Nueva guía, Vista previa.",
+      "html": "<button class=\"ds-btn-secondary\">Historial</button>",
+      "css": ".ds-btn-secondary{font:500 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;height:44px;padding:0 16px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#1e293b;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-btn-secondary:hover{border-color:#94a3b8;background:#f8fafc}.ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(38,117,196,.3)}.ds-btn-secondary:active{background:#f1f5f9}"
+    },
+    {
+      "name": "Input", "kind": "input", "refersTo": "input",
+      "description": "Campo de texto con etiqueta; 16 px en táctil.",
+      "html": "<label class=\"ds-label\">Dirección <span>*</span><input class=\"ds-input\" placeholder=\"Av. Industrial 120\"></label>",
+      "css": ".ds-label{display:flex;flex-direction:column;gap:6px;font:500 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1e293b}.ds-label span{color:#e11d48}.ds-input{font:400 16px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;height:46px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a}.ds-input::placeholder{color:#62748e}.ds-input:hover{border-color:#94a3b8}.ds-input:focus-visible{outline:none;border-color:#2675c4;box-shadow:0 0 0 3px rgba(38,117,196,.15)}"
+    },
+    {
+      "name": "Status Badge", "kind": "chip", "refersTo": "badge-pending",
+      "description": "Estado de sección o guía: texto más punto de color.",
+      "html": "<span class=\"ds-badge\"><i></i>Faltan 3</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:9999px;background:#fffbeb;color:#92400e;font:500 12px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums}.ds-badge i{width:6px;height:6px;border-radius:50%;background:#f59e0b}"
+    },
+    {
+      "name": "Section Card", "kind": "card", "refersTo": "section-card",
+      "description": "Sección del formulario con título e insignia de estado.",
+      "html": "<section class=\"ds-section\"><header><h2>Participantes</h2><span class=\"ds-badge\"><i></i>2 errores</span></header><p>Cliente · Destinatario</p></section>",
+      "css": ".ds-section{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}.ds-section header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.ds-section h2{margin:0;font:600 16px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#0f172a}.ds-section p{margin:0;color:#475569;font-size:14px}.ds-section .ds-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:9999px;background:#fffbeb;color:#92400e;font:500 12px system-ui,sans-serif}.ds-section .ds-badge i{width:6px;height:6px;border-radius:50%;background:#f59e0b}"
+    },
+    {
+      "name": "Summary Panel", "kind": "custom",
+      "description": "Componente firma: pendientes por sección, siguiente dato y Guardar.",
+      "html": "<aside class=\"ds-summary\"><div class=\"h\"><b>Resumen</b><span>3 datos obligatorios pendientes</span></div><ol><li><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/><path d=\"m9 12 2 2 4-4\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2\"/></svg>Datos de la guía<em></em></li><li><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/></svg>Participantes<em>1 pend.</em></li></ol><div class=\"f\"><a href=\"#\">Siguiente: Destinatario</a><button>Guardar guía</button></div></aside>",
+      "css": ".ds-summary{width:288px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;color:#1e293b}.ds-summary .h{padding:16px;border-bottom:1px solid #e2e8f0;display:flex;flex-direction:column;gap:4px}.ds-summary .h b{color:#0f172a}.ds-summary .h span{color:#475569}.ds-summary ol{list-style:none;margin:0;padding:8px}.ds-summary li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:6px}.ds-summary li:hover{background:#f8fafc}.ds-summary svg{width:16px;height:16px}.ds-summary em{margin-left:auto;font-style:normal;font-size:12px;color:#62748e}.ds-summary .f{border-top:1px solid #e2e8f0;padding:16px;display:flex;flex-direction:column;gap:8px}.ds-summary a{color:#134f8e;text-underline-offset:2px}.ds-summary a:focus-visible{outline:2px solid #2675c4}.ds-summary button{height:40px;border:0;border-radius:6px;background:#134f8e;color:#fff;font-weight:500;cursor:pointer}.ds-summary button:hover{background:#123f70}.ds-summary button:active{background:#0f2f52}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La ventanilla rápida",
+    "overview": "Una ventanilla bien atendida no hace esperar: dice qué falta, en qué orden, y despacha. La app es la categoría estándar ejecutada con precisión de Stripe Dashboard: superficies blancas sobre un suelo frío, un solo azul del grupo para actuar y enfocar, y estados que siempre llevan texto. La ambición vive en la claridad, no en el adorno: el formulario se llena con el camión esperando, a pleno sol, en un Android modesto.\n\nLas secciones solo se marcan cuando tienen errores; el estado de cada una vive en el resumen lateral, que junto con la barra inferior nombra el siguiente dato pendiente con un toque para ir a él. Nada decorativo compite con eso: sin degradados, sin vidrio, sin etiquetas pequeñas sobre los títulos.",
+    "keyCharacteristics": [
+      "Una sola elevación por superficie: borde fino en tarjetas, sombra solo en capas flotantes.",
+      "Tamaños táctiles por defecto (16 px, 44 px); compactos solo con mouse.",
+      "Estado siempre en texto más color, nunca color solo.",
+      "Fuente del sistema: cero descarga, legible en cualquier equipo."
+    ],
+    "rules": [
+      { "name": "The Earned Color Rule", "body": "Verde, ámbar y rojo solo aparecen cuando comunican estado de la guía o de un campo; nunca como acento decorativo.", "section": "colors" },
+      { "name": "The Sunlight Rule", "body": "Ningún texto que el usuario necesite leer baja de 4.5:1; los textos guía usan Placeholder (#62748e), no grises más claros.", "section": "colors" },
+      { "name": "The Sixteen Rule", "body": "En pantallas táctiles todo input mide al menos 16 px de letra; el tamaño compacto existe solo bajo la variante `desk` (puntero fino y ≥640 px).", "section": "typography" },
+      { "name": "The One Elevation Rule", "body": "Una superficie declara borde o sombra, nunca ambos.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do mostrar el avance por sección solo en el resumen; en la sección, solo la insignia \"n errores\".",
+      "Do mantener 16 px y 44 px en táctil; usar `desk:` solo para compactar con mouse.",
+      "Do usar Placeholder (#62748e) o más oscuro para cualquier texto que deba leerse.",
+      "Do separar bienes y bloques internos con un divisor Hairline, no con tarjetas anidadas."
+    ],
+    "donts": [
+      "Don't poner etiquetas pequeñas en mayúsculas sobre los títulos.",
+      "Don't usar degradados, vidrio ni desenfoque.",
+      "Don't combinar borde y sombra en la misma superficie.",
+      "Don't usar color sin texto para comunicar estado."
+    ]
+  }
+}
