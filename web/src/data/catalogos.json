@@ -1,1 +1,260 @@
-{"unidades":[{"id":"126","text":"DOCENA POR 10**6"},{"id":"12U","text":"DOCENA"},{"id":"2U","text":"PAR"},{"id":"2U6","text":"PAR POR 10**6"},{"id":"AM","text":"AMPOLLA"},{"id":"BAL","text":"BALDE"},{"id":"BID","text":"BIDONES"},{"id":"BLS","text":"BOLSA"},{"id":"BOB","text":"BOBINAS"},{"id":"BOT","text":"BOTELLAS"},{"id":"BRR","text":"BARRILES"},{"id":"CAJ","text":"CAJA"},{"id":"CIL","text":"CILINDRO"},{"id":"CM","text":"CENTIMETRO LINEAL"},{"id":"CM2","text":"CENTIMETRO CUADRADO"},{"id":"CM3","text":"CENTIMETRO CUBICO"},{"id":"CON","text":"CONOS"},{"id":"CRT","text":"CARTONES"},{"id":"FDO","text":"FARDO"},{"id":"FRC","text":"FRASCOS"},{"id":"GAL","text":"US GALON (3,7843 L)"},{"id":"GLE","text":"GALON INGLES (4,545956L)"},{"id":"GR","text":"GRAMO"},{"id":"GRU","text":"GRUESA"},{"id":"HL","text":"HECTOLITRO"},{"id":"HOJ","text":"HOJA"},{"id":"JGS","text":"JUEGO"},{"id":"KG","text":"KILOGRAMO"},{"id":"KG3","text":"KILOGRAMO POR 10**3 (TM)"},{"id":"KG6","text":"KILOGRAMO POR 10**6"},{"id":"KGA","text":"KILOGRAMO INGREDIENTE ACTIVO"},{"id":"KI","text":"QUILATE"},{"id":"KI6","text":"QUILATE 10**6"},{"id":"KIT","text":"KIT"},{"id":"KL6","text":"KILOS X 10 EXP - 6 (MG)"},{"id":"KL9","text":"KILOS X 10 EXP -9"},{"id":"KM","text":"KILOMETRO"},{"id":"KW3","text":"KILOVATIO HORA POR 10**3 (1000KWH)"},{"id":"KW6","text":"KILOVATIO HORA POR 10**6"},{"id":"KWH","text":"KILOVATIO HORA"},{"id":"L","text":"LITRO"},{"id":"L 6","text":"LITRO POR 10**6"},{"id":"LAT","text":"LATAS"},{"id":"LB","text":"LIBRAS"},{"id":"M","text":"METRO"},{"id":"M 6","text":"METRO POR 10**6"},{"id":"M2","text":"METRO CUADRADO"},{"id":"M26","text":"METRO CUADRADO POR 10**6"},{"id":"M3","text":"METRO CUBICO"},{"id":"M36","text":"METRO CUBICO POR 10**6"},{"id":"MGA","text":"MILIGRAMO ACTIVO"},{"id":"MGR","text":"MILIGRAMOS"},{"id":"ML","text":"MILILITRO"},{"id":"MLL","text":"MILLARES"},{"id":"MM","text":"MILIMETRO"},{"id":"MM2","text":"MILIMETRO CUADRADO"},{"id":"MM3","text":"MILIMETRO CUBICO"},{"id":"MU","text":"MUESTRAS"},{"id":"MWH","text":"MEGAWATT HORA"},{"id":"OZ","text":"ONZAS"},{"id":"PAI","text":"PAILAS"},{"id":"PAL","text":"PALETAS"},{"id":"PAQ","text":"PAQUETE"},{"id":"PL","text":"PLACAS"},{"id":"PLC","text":"PLANCHAS"},{"id":"PLG","text":"PLIEGO"},{"id":"PS","text":"PIES"},{"id":"PS2","text":"PIES CUADRADOS"},{"id":"PS3","text":"PIES CUBICOS"},{"id":"PST","text":"PIES TABLARES(MADERA)"},{"id":"PUL","text":"PULGADAS"},{"id":"PZA","text":"PIEZAS"},{"id":"QQ","text":"QUINTAL METRICO (100 KG)"},{"id":"QUT","text":"QUINTAL USA (100 LB)"},{"id":"RAM","text":"RAMOS"},{"id":"RES","text":"RESMA"},{"id":"ROL","text":"ROLLOS"},{"id":"SAC","text":"SACO"},{"id":"SET","text":"SET"},{"id":"TAM","text":"TAMBOR"},{"id":"TC","text":"TONELADA CORTA"},{"id":"TCS","text":"TONELADA CORTA SECA"},{"id":"TIR","text":"TIRAS"},{"id":"TL","text":"TONELADA LARGA"},{"id":"TLS","text":"TONELADA LARGA SECA"},{"id":"TM","text":"TONELADAS"},{"id":"TM3","text":"TONELADA CUBICA"},{"id":"TMS","text":"TONELADA METRICA SECA"},{"id":"TUB","text":"TUBOS"},{"id":"U","text":"UNIDAD"},{"id":"U 3","text":"UNIDAD POR 10**3"},{"id":"U 6","text":"UNIDAD PO 10**6"},{"id":"U2","text":"CIENTO DE UNIDADES"},{"id":"U3","text":"MILES DE UNIDADES"},{"id":"U6","text":"MILLON DE UNIDADES"},{"id":"YD","text":"YARDA"},{"id":"YD2","text":"YARDA CUADRADA"}],"puertos":[{"id":"PUB","text":"Bayóvar"},{"id":"CLL","text":"Callao"},{"id":"CON","text":"Conchán"},{"id":"CHY","text":"Chancay"},{"id":"CHM","text":"Chimbote"},{"id":"EEN","text":"Eten"},{"id":"HCO","text":"Huacho"},{"id":"HUY","text":"Huarmey"},{"id":"ILQ","text":"Ilo"},{"id":"IQT","text":"Iquitos"},{"id":"MRI","text":"Matarani"},{"id":"PAI","text":"Paita"},{"id":"PIO","text":"Pisco"},{"id":"PCL","text":"Pucallpa"},{"id":"PUN","text":"Puno"},{"id":"SVY","text":"Salaverry"},{"id":"SNX","text":"San Nicolas"},{"id":"SUP","text":"Supe"},{"id":"TYL","text":"Talara"},{"id":"YMS","text":"Yurimaguas"},{"id":"ZOR","text":"Zorritos"}],"motivos":[{"id":"01","text":"Venta"},{"id":"02","text":"Compra"},{"id":"03","text":"Venta con entrega a terceros"},{"id":"04","text":"Traslado entre establecimientos de la misma empresa"},{"id":"05","text":"Consignación"},{"id":"06","text":"Devolución"},{"id":"07","text":"Recojo de bienes transformados"},{"id":"08","text":"Importación"},{"id":"09","text":"Exportación"},{"id":"13","text":"Otros"},{"id":"14","text":"Venta sujeta a confirmación del comprador"},{"id":"17","text":"Traslado de bienes para transformación"},{"id":"18","text":"Traslado emisor itinerante CP"}],"docRelacionados":[{"id":"01","text":"Factura","tipos":["T","V"]},{"id":"03","text":"Boleta de Venta","tipos":["T","V"]},{"id":"04","text":"Liquidación de Compra","tipos":["T","V"]},{"id":"09","text":"Guía de Remisión Remitente","tipos":["T","V"]},{"id":"12","text":"Ticket o cinta emitido por máquina registradora","tipos":["T","V"]},{"id":"31","text":"Guía de Remisión Transportista","tipos":["V"]},{"id":"48","text":"Comprobante de Operaciones - Ley N° 29972","tipos":["T","V"]},{"id":"49","text":"Constancia de Depósito - IVAP (Ley 28211)","tipos":["T"]},{"id":"50","text":"Declaración Aduanera de Mercancías","tipos":["T","V"]},{"id":"52","text":"Declaración Simplificada (DS)","tipos":["T","V"]},{"id":"65","text":"Autorización de Circulación para transportar MATPEL - Callao","tipos":["V"]},{"id":"66","text":"Autorización de Circulación para transporte de carga y mercancías en Lima Metropolitana","tipos":["V"]},{"id":"67","text":"Permiso de Operación Especial para el servicio de transporte de MATPEL - MTC","tipos":["V"]},{"id":"68","text":"Habilitación Sanitaria de Transporte Terrestre de Productos Pesqueros y Acuícolas","tipos":["V"]},{"id":"69","text":"Permiso / Autorización de operación de transporte de mercancías","tipos":["V"]},{"id":"71","text":"Resolución de Adjudicación de bienes - SUNAT","tipos":["T"]},{"id":"72","text":"Resolución de Comiso de bienes - SUNAT","tipos":["T"]},{"id":"73","text":"Guía de Transporte Forestal o de Fauna - SERFOR","tipos":["T"]},{"id":"74","text":"Guía de Tránsito - SUCAMEC","tipos":["T"]},{"id":"75","text":"Autorización para operar como empresa de Saneamiento Ambiental - MINSA","tipos":["T"]},{"id":"76","text":"Autorización para manejo y recojo de residuos sólidos peligrosos y no peligrosos","tipos":["T"]},{"id":"77","text":"Certificado fitosanitario la movilización de plantas, productos vegetales, y otros artículos reglamentados","tipos":["T"]},{"id":"78","text":"Registro Único de Usuarios y Transportistas de Alcohol Etílico","tipos":["T"]},{"id":"80","text":"Constancia de Depósito - Detracción","tipos":["T","V"]},{"id":"81","text":"Código de autorización emitida por el SCOP","tipos":["T"]},{"id":"82","text":"Declaración jurada de mudanza","tipos":["V"]}],"tiposDoc":[{"id":"0","text":"DOC.TRIB.NO.DOM.SIN.RUC"},{"id":"1","text":"Documento Nacional de Identidad"},{"id":"4","text":"Carnet de extranjería"},{"id":"6","text":"Registro Unico de Contribuyentes"},{"id":"7","text":"Pasaporte"},{"id":"A","text":"Cédula Diplomática de identidad"},{"id":"B","text":"DOC.IDENT.PAIS.RESIDENCIA-NO.D"},{"id":"C","text":"Tax Identification Number - TIN – Doc Trib PP.NN"},{"id":"D","text":"Identification Number - IN – Doc Trib PP. JJ"},{"id":"E","text":"TAM- Tarjeta Andina de Migración"},{"id":"F","text":"Permiso Temporal de Permanencia - PTP"},{"id":"G","text":"Salvoconducto"}]}
+{
+  "unidades": [
+    { "id": "126", "text": "DOCENA POR 10**6" },
+    { "id": "12U", "text": "DOCENA" },
+    { "id": "2U", "text": "PAR" },
+    { "id": "2U6", "text": "PAR POR 10**6" },
+    { "id": "AM", "text": "AMPOLLA" },
+    { "id": "BAL", "text": "BALDE" },
+    { "id": "BID", "text": "BIDONES" },
+    { "id": "BLS", "text": "BOLSA" },
+    { "id": "BOB", "text": "BOBINAS" },
+    { "id": "BOT", "text": "BOTELLAS" },
+    { "id": "BRR", "text": "BARRILES" },
+    { "id": "CAJ", "text": "CAJA" },
+    { "id": "CIL", "text": "CILINDRO" },
+    { "id": "CM", "text": "CENTIMETRO LINEAL" },
+    { "id": "CM2", "text": "CENTIMETRO CUADRADO" },
+    { "id": "CM3", "text": "CENTIMETRO CUBICO" },
+    { "id": "CON", "text": "CONOS" },
+    { "id": "CRT", "text": "CARTONES" },
+    { "id": "FDO", "text": "FARDO" },
+    { "id": "FRC", "text": "FRASCOS" },
+    { "id": "GAL", "text": "US GALON (3,7843 L)" },
+    { "id": "GLE", "text": "GALON INGLES (4,545956L)" },
+    { "id": "GR", "text": "GRAMO" },
+    { "id": "GRU", "text": "GRUESA" },
+    { "id": "HL", "text": "HECTOLITRO" },
+    { "id": "HOJ", "text": "HOJA" },
+    { "id": "JGS", "text": "JUEGO" },
+    { "id": "KG", "text": "KILOGRAMO" },
+    { "id": "KG3", "text": "KILOGRAMO POR 10**3 (TM)" },
+    { "id": "KG6", "text": "KILOGRAMO POR 10**6" },
+    { "id": "KGA", "text": "KILOGRAMO INGREDIENTE ACTIVO" },
+    { "id": "KI", "text": "QUILATE" },
+    { "id": "KI6", "text": "QUILATE 10**6" },
+    { "id": "KIT", "text": "KIT" },
+    { "id": "KL6", "text": "KILOS X 10 EXP - 6 (MG)" },
+    { "id": "KL9", "text": "KILOS X 10 EXP -9" },
+    { "id": "KM", "text": "KILOMETRO" },
+    { "id": "KW3", "text": "KILOVATIO HORA POR 10**3 (1000KWH)" },
+    { "id": "KW6", "text": "KILOVATIO HORA POR 10**6" },
+    { "id": "KWH", "text": "KILOVATIO HORA" },
+    { "id": "L", "text": "LITRO" },
+    { "id": "L 6", "text": "LITRO POR 10**6" },
+    { "id": "LAT", "text": "LATAS" },
+    { "id": "LB", "text": "LIBRAS" },
+    { "id": "M", "text": "METRO" },
+    { "id": "M 6", "text": "METRO POR 10**6" },
+    { "id": "M2", "text": "METRO CUADRADO" },
+    { "id": "M26", "text": "METRO CUADRADO POR 10**6" },
+    { "id": "M3", "text": "METRO CUBICO" },
+    { "id": "M36", "text": "METRO CUBICO POR 10**6" },
+    { "id": "MGA", "text": "MILIGRAMO ACTIVO" },
+    { "id": "MGR", "text": "MILIGRAMOS" },
+    { "id": "ML", "text": "MILILITRO" },
+    { "id": "MLL", "text": "MILLARES" },
+    { "id": "MM", "text": "MILIMETRO" },
+    { "id": "MM2", "text": "MILIMETRO CUADRADO" },
+    { "id": "MM3", "text": "MILIMETRO CUBICO" },
+    { "id": "MU", "text": "MUESTRAS" },
+    { "id": "MWH", "text": "MEGAWATT HORA" },
+    { "id": "OZ", "text": "ONZAS" },
+    { "id": "PAI", "text": "PAILAS" },
+    { "id": "PAL", "text": "PALETAS" },
+    { "id": "PAQ", "text": "PAQUETE" },
+    { "id": "PL", "text": "PLACAS" },
+    { "id": "PLC", "text": "PLANCHAS" },
+    { "id": "PLG", "text": "PLIEGO" },
+    { "id": "PS", "text": "PIES" },
+    { "id": "PS2", "text": "PIES CUADRADOS" },
+    { "id": "PS3", "text": "PIES CUBICOS" },
+    { "id": "PST", "text": "PIES TABLARES(MADERA)" },
+    { "id": "PUL", "text": "PULGADAS" },
+    { "id": "PZA", "text": "PIEZAS" },
+    { "id": "QQ", "text": "QUINTAL METRICO (100 KG)" },
+    { "id": "QUT", "text": "QUINTAL USA (100 LB)" },
+    { "id": "RAM", "text": "RAMOS" },
+    { "id": "RES", "text": "RESMA" },
+    { "id": "ROL", "text": "ROLLOS" },
+    { "id": "SAC", "text": "SACO" },
+    { "id": "SET", "text": "SET" },
+    { "id": "TAM", "text": "TAMBOR" },
+    { "id": "TC", "text": "TONELADA CORTA" },
+    { "id": "TCS", "text": "TONELADA CORTA SECA" },
+    { "id": "TIR", "text": "TIRAS" },
+    { "id": "TL", "text": "TONELADA LARGA" },
+    { "id": "TLS", "text": "TONELADA LARGA SECA" },
+    { "id": "TM", "text": "TONELADAS" },
+    { "id": "TM3", "text": "TONELADA CUBICA" },
+    { "id": "TMS", "text": "TONELADA METRICA SECA" },
+    { "id": "TUB", "text": "TUBOS" },
+    { "id": "U", "text": "UNIDAD" },
+    { "id": "U 3", "text": "UNIDAD POR 10**3" },
+    { "id": "U 6", "text": "UNIDAD PO 10**6" },
+    { "id": "U2", "text": "CIENTO DE UNIDADES" },
+    { "id": "U3", "text": "MILES DE UNIDADES" },
+    { "id": "U6", "text": "MILLON DE UNIDADES" },
+    { "id": "YD", "text": "YARDA" },
+    { "id": "YD2", "text": "YARDA CUADRADA" }
+  ],
+  "puertos": [
+    { "id": "PUB", "text": "Bayóvar" },
+    { "id": "CLL", "text": "Callao" },
+    { "id": "CON", "text": "Conchán" },
+    { "id": "CHY", "text": "Chancay" },
+    { "id": "CHM", "text": "Chimbote" },
+    { "id": "EEN", "text": "Eten" },
+    { "id": "HCO", "text": "Huacho" },
+    { "id": "HUY", "text": "Huarmey" },
+    { "id": "ILQ", "text": "Ilo" },
+    { "id": "IQT", "text": "Iquitos" },
+    { "id": "MRI", "text": "Matarani" },
+    { "id": "PAI", "text": "Paita" },
+    { "id": "PIO", "text": "Pisco" },
+    { "id": "PCL", "text": "Pucallpa" },
+    { "id": "PUN", "text": "Puno" },
+    { "id": "SVY", "text": "Salaverry" },
+    { "id": "SNX", "text": "San Nicolas" },
+    { "id": "SUP", "text": "Supe" },
+    { "id": "TYL", "text": "Talara" },
+    { "id": "YMS", "text": "Yurimaguas" },
+    { "id": "ZOR", "text": "Zorritos" }
+  ],
+  "motivos": [
+    { "id": "01", "text": "Venta" },
+    { "id": "02", "text": "Compra" },
+    { "id": "03", "text": "Venta con entrega a terceros" },
+    {
+      "id": "04",
+      "text": "Traslado entre establecimientos de la misma empresa"
+    },
+    { "id": "05", "text": "Consignación" },
+    { "id": "06", "text": "Devolución" },
+    { "id": "07", "text": "Recojo de bienes transformados" },
+    { "id": "08", "text": "Importación" },
+    { "id": "09", "text": "Exportación" },
+    { "id": "13", "text": "Otros" },
+    { "id": "14", "text": "Venta sujeta a confirmación del comprador" },
+    { "id": "17", "text": "Traslado de bienes para transformación" },
+    { "id": "18", "text": "Traslado emisor itinerante CP" }
+  ],
+  "docRelacionados": [
+    { "id": "01", "text": "Factura", "tipos": ["T", "V"] },
+    { "id": "03", "text": "Boleta de Venta", "tipos": ["T", "V"] },
+    { "id": "04", "text": "Liquidación de Compra", "tipos": ["T", "V"] },
+    { "id": "09", "text": "Guía de Remisión Remitente", "tipos": ["T", "V"] },
+    {
+      "id": "12",
+      "text": "Ticket o cinta emitido por máquina registradora",
+      "tipos": ["T", "V"]
+    },
+    { "id": "31", "text": "Guía de Remisión Transportista", "tipos": ["V"] },
+    {
+      "id": "48",
+      "text": "Comprobante de Operaciones - Ley N° 29972",
+      "tipos": ["T", "V"]
+    },
+    {
+      "id": "49",
+      "text": "Constancia de Depósito - IVAP (Ley 28211)",
+      "tipos": ["T"]
+    },
+    {
+      "id": "50",
+      "text": "Declaración Aduanera de Mercancías",
+      "tipos": ["T", "V"]
+    },
+    {
+      "id": "52",
+      "text": "Declaración Simplificada (DS)",
+      "tipos": ["T", "V"]
+    },
+    {
+      "id": "65",
+      "text": "Autorización de Circulación para transportar MATPEL - Callao",
+      "tipos": ["V"]
+    },
+    {
+      "id": "66",
+      "text": "Autorización de Circulación para transporte de carga y mercancías en Lima Metropolitana",
+      "tipos": ["V"]
+    },
+    {
+      "id": "67",
+      "text": "Permiso de Operación Especial para el servicio de transporte de MATPEL - MTC",
+      "tipos": ["V"]
+    },
+    {
+      "id": "68",
+      "text": "Habilitación Sanitaria de Transporte Terrestre de Productos Pesqueros y Acuícolas",
+      "tipos": ["V"]
+    },
+    {
+      "id": "69",
+      "text": "Permiso / Autorización de operación de transporte de mercancías",
+      "tipos": ["V"]
+    },
+    {
+      "id": "71",
+      "text": "Resolución de Adjudicación de bienes - SUNAT",
+      "tipos": ["T"]
+    },
+    {
+      "id": "72",
+      "text": "Resolución de Comiso de bienes - SUNAT",
+      "tipos": ["T"]
+    },
+    {
+      "id": "73",
+      "text": "Guía de Transporte Forestal o de Fauna - SERFOR",
+      "tipos": ["T"]
+    },
+    { "id": "74", "text": "Guía de Tránsito - SUCAMEC", "tipos": ["T"] },
+    {
+      "id": "75",
+      "text": "Autorización para operar como empresa de Saneamiento Ambiental - MINSA",
+      "tipos": ["T"]
+    },
+    {
+      "id": "76",
+      "text": "Autorización para manejo y recojo de residuos sólidos peligrosos y no peligrosos",
+      "tipos": ["T"]
+    },
+    {
+      "id": "77",
+      "text": "Certificado fitosanitario la movilización de plantas, productos vegetales, y otros artículos reglamentados",
+      "tipos": ["T"]
+    },
+    {
+      "id": "78",
+      "text": "Registro Único de Usuarios y Transportistas de Alcohol Etílico",
+      "tipos": ["T"]
+    },
+    {
+      "id": "80",
+      "text": "Constancia de Depósito - Detracción",
+      "tipos": ["T", "V"]
+    },
+    {
+      "id": "81",
+      "text": "Código de autorización emitida por el SCOP",
+      "tipos": ["T"]
+    },
+    { "id": "82", "text": "Declaración jurada de mudanza", "tipos": ["V"] }
+  ],
+  "tiposDoc": [
+    { "id": "0", "text": "DOC.TRIB.NO.DOM.SIN.RUC" },
+    { "id": "1", "text": "Documento Nacional de Identidad" },
+    { "id": "4", "text": "Carnet de extranjería" },
+    { "id": "6", "text": "Registro Unico de Contribuyentes" },
+    { "id": "7", "text": "Pasaporte" },
+    { "id": "A", "text": "Cédula Diplomática de identidad" },
+    { "id": "B", "text": "DOC.IDENT.PAIS.RESIDENCIA-NO.D" },
+    { "id": "C", "text": "Tax Identification Number - TIN – Doc Trib PP.NN" },
+    { "id": "D", "text": "Identification Number - IN – Doc Trib PP. JJ" },
+    { "id": "E", "text": "TAM- Tarjeta Andina de Migración" },
+    { "id": "F", "text": "Permiso Temporal de Permanencia - PTP" },
+    { "id": "G", "text": "Salvoconducto" }
+  ]
+}

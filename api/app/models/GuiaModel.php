@@ -10,9 +10,9 @@ final class GuiaModel
     public static function series(string $empresa, string $usuario): array
     {
         return Database::forEmpresa($empresa)->fetchAll(
-            "select trim(t.tipo_doc) tipo_doc, trim(t.nro_serie) nro_serie
+            "select trim(t.tipo_doc) tipo_doc, trim(t.nro_serie) nro_serie,trim(t.prefijo_doc) prefijo_doc
                from doc_tipo_usuario t
-              where t.cod_usr = :usr
+              where trim(t.cod_usr) = trim(:usr)
                 and trim(t.tipo_doc) = (select trim(l.doc_gr) from logparam l)",
             ['usr' => $usuario]
         );
@@ -99,6 +99,7 @@ final class GuiaModel
                     ['resp_guia' => 16]
                 );
                 $numguia = $out['resp_guia'];
+               
             } else {
                 $db->call(
                     'begin usp_update_guia_rem(:numguia,:motivo_tras,:cliente,:destinatario,:nom_chofer,:apell_chofer,:brevete,:placa,:dir_destino,:t_doc_rel,:num_doc_rel,:ruc_doc_rel,:tran_prov,:obs,:fec_traslado,:mtc,:t_doc_chofer,:num_doc_chofer,:ubigeo_p,:ubigeo_d,:puerto,:contenedor,:precinto,:t_doc_destinatario,:ruc_destinatario,:tipo_transp,:dir_partida,:desc_motivo,:fec_emision,:pesobruto,:placa_carr,:mtc_carr,:marca_vehiculo,:fec_entrega,:tipo_guia); end;',

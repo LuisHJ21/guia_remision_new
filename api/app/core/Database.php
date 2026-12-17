@@ -50,10 +50,7 @@ final class Database
         return $this->fetchAll($sql, $binds)[0] ?? null;
     }
 
-    /**
-     * Ejecuta un bloque PL/SQL sin commit. $outs: nombre => longitud de los parámetros OUT.
-     * Devuelve los valores OUT.
-     */
+    
     public function call(string $plsql, array $binds, array $outs = []): array
     {
         $stmt = oci_parse($this->conn, $plsql);
