@@ -95,17 +95,18 @@ const enfocar = (sec: string) => {
   const root = document.getElementById(sec);
   if (!root) return;
   const el =
-    root.querySelector<HTMLElement>('[aria-invalid="true"]') ??
-    [
-      ...root.querySelectorAll<HTMLInputElement>(
-        "[data-required] :is(input, select, button[aria-haspopup])",
-      ),
-    ].find((c) =>
-      c.dataset.empty !== undefined
-        ? c.dataset.empty === "true"
-        : c.tagName !== "BUTTON" && !c.value,
-    );
-  el?.focus({ preventScroll: true });
+  root.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+  Array.from(
+    root.querySelectorAll<HTMLElement>(
+      '[data-required]:is(input, select, button[aria-haspopup])'
+    )
+  ).find((c) =>
+    c.dataset.empty !== undefined
+      ? c.dataset.empty === "true"
+      : c.tagName !== "BUTTON" && !("value" in c && c.value)
+  );
+
+el?.focus({ preventScroll: true });
 };
 
 export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
@@ -379,11 +380,11 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
     const t = e.target as HTMLElement;
     if (e.key !== "Enter" || t.tagName !== "INPUT") return;
     e.preventDefault();
-    const campos = [
-      ...e.currentTarget.querySelectorAll<HTMLElement>(
+    const campos = Array.from(
+      e.currentTarget.querySelectorAll<HTMLElement>(
         "input:not(:disabled):not([readonly]), select:not(:disabled), textarea:not(:disabled), button[aria-haspopup]:not(:disabled)",
       ),
-    ];
+    );
     campos[campos.indexOf(t) + 1]?.focus();
   };
 
