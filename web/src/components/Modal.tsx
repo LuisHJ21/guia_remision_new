@@ -16,7 +16,8 @@ interface ModalProps {
   locked?: boolean
 }
 
-const sizes = { sm: 'max-w-md', md: 'max-w-xl', lg: 'max-w-3xl', xl: 'max-w-5xl', full: 'max-w-[min(95vw,1100px)]' }
+// Con sm: para que ganen a max-w-none (en celular la hoja ocupa todo el ancho)
+const sizes = { sm: 'sm:max-w-md', md: 'sm:max-w-xl', lg: 'sm:max-w-3xl', xl: 'sm:max-w-5xl', full: 'sm:max-w-[min(95vw,1100px)]' }
 
 /** Diálogo nativo <dialog>: foco atrapado, Esc y backdrop gratis. */
 export function Modal({ open, onClose, title, description, children, footer, size = 'md', drawer, locked }: ModalProps) {

@@ -65,18 +65,35 @@
     size: A4;
     margin: 10mm;
   }
-  body * {
-    visibility: hidden;
+  body {
+    background: #fff;
   }
-  #print-area,
-  #print-area * {
-    visibility: visible;
+  /* display y no visibility: lo oculto seguiría ocupando páginas */
+  body *:not(:has(#print-area), #print-area, #print-area *) {
+    display: none !important;
   }
-  #print-area {
-    position: absolute;
-    inset: 0;
-    width: 100%;
+  /* El modal es fixed y recorta su alto: se repetiría el mismo trozo en cada página */
+  body *:has(#print-area) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: none !important;
     box-shadow: none !important;
+  }
+  dialog::backdrop {
+    display: none;
+  }
+  #print-area tr,
+  #print-area .data > div,
+  #print-area .obs,
+  #print-area .qr {
+    break-inside: avoid;
   }
 }
 

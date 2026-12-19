@@ -66,7 +66,15 @@ const CSS = `
   .gpdf .obs .caja{min-height:80px}
   .gpdf .qr{padding:16px 0 0}
 }
-@media print{.gpdf{max-width:none;padding:0}}
+/* zoom y menos hueco: una guía corta cabe en una hoja A4 */
+@media print{
+  .gpdf{max-width:none;padding:0;zoom:.8}
+  .gpdf .dg .datos{font-size:16px}
+  .gpdf .dg .ruc,.gpdf .dg .nro{font-size:20px}
+  .gpdf .data p{margin-bottom:10px}
+  .gpdf .obs{margin-top:24px}
+  .gpdf .obs .caja{min-height:80px}
+}
 `
 
 const P = ({ l, v, b }: { l: string; v?: ReactNode; b?: boolean }) => (

@@ -55,6 +55,7 @@ import type {
   GuiaDetalle,
   GuiaForm,
   GuiaResumen,
+  Serie,
   TipoGuia,
 } from "../types";
 import { EntidadField } from "./EntidadField";
@@ -70,6 +71,7 @@ import {
   nuevaGuia,
   nuevoArticulo,
   numeroVisible,
+  seriesDe,
   payload,
   reglas,
 } from "./model";
@@ -109,6 +111,11 @@ const enfocar = (sec: string) => {
 el?.focus({ preventScroll: true });
 };
 
+const camposSerie = (s: Serie) => ({
+  serieguia: s.serie,
+  prefijoguia: s.prefijo,
+});
+
 export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
   const toast = useToast();
   const { user } = useAuth();
@@ -135,7 +142,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
   const fechaTocada = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const [guardando, setGuardando] = useState(false);
-  const [series, setSeries] = useState<string[]>([]);
+  const [series, setSeries] = useState<Serie[]>([]);
   const [aviso, setAviso] = useState<string | null>(null);
   const [choferes, setChoferes] = useState<Chofer[]>([]);
   const [historial, setHistorial] = useState(false);
@@ -172,10 +179,13 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
     api
       .series()
       .then((s) => {
-        setSeries(s.series);
+        const propias = seriesDe(tipo, s.series);
+        setSeries(propias);
         setAviso(s.aviso);
-        if (s.series.length === 1)
-          setF((x) => (x.numguia ? x : { ...x, serieguia: s.series[0] }));
+        if (propias.length === 1)
+          setF((x) =>
+            x.numguia ? x : { ...x, ...camposSerie(propias[0]) },
+          );
       })
       .catch((e: ApiError) =>
         toast("error", "No se pudieron cargar las series", e.message),
@@ -185,7 +195,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
         .choferes()
         .then(setChoferes)
         .catch(() => setChoferes([]));
-  }, [toast]);
+  }, [toast, tipo]);
 
   // ------------------------------------------------------------------ estado
   const setMany = useCallback((cambios: Partial<GuiaForm>) => {
@@ -205,7 +215,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
   const reiniciar = () => {
     setF({
       ...nuevaGuia(tipo),
-      serieguia: series.length === 1 ? series[0] : "",
+      ...(series.length === 1 && camposSerie(series[0])),
     });
     setErrors({});
     setDirty(false);
@@ -518,6 +528,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
         onSubmit={guardar}
         onKeyDown={bloquearEnter}
         noValidate
+        autoComplete="off"
         className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]"
       >
         <fieldset
@@ -550,14 +561,24 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                       id={id}
                       aria-describedby={d}
                       aria-invalid={!!errors.serieguia}
-                      value={f.serieguia}
-                      onChange={(e) => set("serieguia", e.target.value)}
+                      value={
+                        f.serieguia &&
+                        `${f.prefijoguia ?? ""}|${f.serieguia}`
+                      }
+                      onChange={(e) => {
+                        const [prefijoguia, serieguia = ""] =
+                          e.target.value.split("|");
+                        setMany({ prefijoguia, serieguia });
+                      }}
                     >
                       <option value="">Seleccione serie</option>
                       {series.map((s) => (
-                        <option key={s} value={s}>
-                          {tipo}
-                          {s}
+                        <option
+                          key={`${s.prefijo}|${s.serie}`}
+                          value={`${s.prefijo}|${s.serie}`}
+                        >
+                          {s.prefijo || tipo}
+                          {s.serie}
                         </option>
                       ))}
                     </Select>

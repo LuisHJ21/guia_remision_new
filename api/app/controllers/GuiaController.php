@@ -23,7 +23,7 @@ final class GuiaController
         }
 
         return [
-            'series' => array_column($series, 'NRO_SERIE'),
+            'series' => array_map(fn($s) => ['serie' => $s['NRO_SERIE'], 'prefijo' => $s['PREFIJO_DOC'] ?? ''], $series),
             'aviso' => $aviso,
         ];
     }
@@ -94,12 +94,30 @@ final class GuiaController
             throw new ApiException('Revise los campos marcados', 422, $errors);
         }
 
+        if (!$existente && !self::serieAsignada(GuiaModel::series($u['empresa'], $u['sub']), $d)) {
+            throw new ApiException('Revise los campos marcados', 422, ['serieguia' => 'La serie no está asignada a su usuario para este tipo de guía. Selecciónela otra vez']);
+        }
+
         $numguia = GuiaModel::guardar($u['empresa'], $u['sub'], $d, $existente === null);
         if ($numguia === '') {
             throw new ApiException('La base de datos no devolvió el número de guía', 500);
         }
 
         return ['numguia' => $numguia, 'tipo' => $d['tipoguia']];
+    }
+
+    /** La serie y el prefijo llegan del navegador: deben ser una de las series del usuario y no del otro tipo de guía (T/V). */
+    public static function serieAsignada(array $series, array $d): bool
+    {
+        if (str_starts_with($d['prefijoguia'] ?? '', $d['tipoguia'] === 'T' ? 'V' : 'T')) {
+            return false;
+        }
+        foreach ($series as $s) {
+            if ($s['NRO_SERIE'] === $d['serieguia'] && ($s['PREFIJO_DOC'] ?? '') === ($d['prefijoguia'] ?? '')) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Recorta, pasa a mayúsculas y limpia campos que no aplican según el formulario. */

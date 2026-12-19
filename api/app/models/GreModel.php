@@ -34,6 +34,18 @@ final class GreModel
         return $partes[0] . '-' . str_pad($partes[1], 8, '0', STR_PAD_LEFT);
     }
 
+    /** Nombre que SUNAT exige según el contenido del XML: RUC-tipo-serie-correlativo. */
+    public static function nombreSegunXml(\SimpleXMLElement $doc): string
+    {
+        $doc->registerXPathNamespace('cbc', 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2');
+        $doc->registerXPathNamespace('cac', 'urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2');
+        $valor = fn(string $ruta) => (string)($doc->xpath($ruta)[0] ?? '');
+
+        return $valor('/*/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID')
+            . '-' . $valor('/*/cbc:DespatchAdviceTypeCode')
+            . '-' . $valor('/*/cbc:ID');
+    }
+
     /** Ejecuta el SP que arma el XML, lo firma y comprime. Devuelve la ruta del zip. */
     public static function generarXml(string $empresa, string $numguia, string $tipo): string
     {
@@ -57,6 +69,12 @@ final class GreModel
         $doc = @simplexml_load_string($xml);
         if ($doc === false) {
             throw new ApiException('El XML generado por la base de datos no es válido', 500);
+        }
+        // SUNAT rechaza el envío si el nombre del archivo no coincide con el contenido
+        $nombre = basename($zip, '.zip');
+        $nombreXml = self::nombreSegunXml($doc);
+        if ($nombreXml !== $nombre) {
+            throw new ApiException("El XML generado corresponde a $nombreXml, pero la guía es $nombre", 500);
         }
         $doc->asXML($rutaXml);
 

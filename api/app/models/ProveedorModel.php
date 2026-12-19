@@ -66,14 +66,14 @@ final class ProveedorModel
         return $row ? ['direccion' => (string)$row['DIR_DIRECCION'], 'ubigeo' => (string)$row['COD_DISTR_UBIGEO']] : null;
     }
 
-    /** Conductores activos del maestro de Transportes OYG. */
+    /** Conductores activos del maestro. */
     public static function choferes(): array
     {
-        // Empresas fuera del grupo no tienen el maestro OYG: el conductor se digita a mano
-        if (!Config::get('db.oyg.host')) {
+        // Empresas fuera del grupo no tienen el maestro de conductores: el conductor se digita a mano
+        if (!Config::get('db.choferes.host')) {
             return [];
         }
-        $rows = Database::oyg()->fetchAll(
+        $rows = Database::choferes()->fetchAll(
             "select m.tipo_doc_ident_rtps, m.nro_doc_ident_rtps,
                     trim(m.apel_paterno || ' ' || m.apel_materno) apellidos,
                     trim(m.nombre1 || ' ' || m.nombre2) nombres, m.nro_brevete

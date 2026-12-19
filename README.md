@@ -32,14 +32,14 @@ php api/tests/run.php
 | `APP_DEBUG` | `1` muestra el detalle de errores internos. |
 | `<CODIGO>_CLIENT_ID`, `<CODIGO>_CLIENT_SECRET`, `<CODIGO>_USUARIO_SOL`, `<CODIGO>_CLAVE_SOL` | Credenciales del OSE de cada empresa (solo producción; en desarrollo se usan siempre las de prueba de Nubefact). |
 
-Las conexiones Oracle de cada empresa están en `api/config/empresas.php`; la de OYG en `api/config/db.php`.
+Las conexiones Oracle de cada empresa están en `api/config/empresas.php`; la del maestro de conductores en `api/config/db.php`.
 
 ### Maestro de conductores
 
-La lista de conductores sale de una BD propia del grupo (Transportes OYG). Para una empresa fuera del grupo:
+La lista de conductores sale de una BD propia del grupo. Para una empresa fuera del grupo:
 
 - En `guia_remision/config.js` (o `web/public/config.js` antes del build) poner `listaConductores: false`: el buscador desaparece y el conductor se digita a mano. Se aplica al recargar, sin recompilar.
-- Dejar vacías `OYG_DB_HOST`, `OYG_DB_USER` y `OYG_DB_PASS`: la API arranca sin esa BD.
+- Dejar vacías `CHOFERES_DB_HOST`, `CHOFERES_DB_USER` y `CHOFERES_DB_PASS`: la API arranca sin esa BD.
 
 ## Producción (IIS)
 

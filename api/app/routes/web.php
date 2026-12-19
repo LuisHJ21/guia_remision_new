@@ -2,6 +2,7 @@
 
 /** @var \App\core\Router $router */
 
+use App\controllers\ArticuloController;
 use App\controllers\AuthController;
 use App\controllers\DocumentoController;
 use App\controllers\GreController;
@@ -30,6 +31,9 @@ $router->get('/proveedores', [ProveedorController::class, 'index']);
 $router->post('/proveedores', [ProveedorController::class, 'store']);
 $router->get('/proveedores/{codigo}/direccion', [ProveedorController::class, 'direccion']);
 $router->get('/choferes', [ProveedorController::class, 'choferes']);
+
+// Artículos (sugerencias al escribir los bienes)
+$router->get('/articulos', [ArticuloController::class, 'index']);
 
 // Consulta DNI / RUC
 $router->get('/documentos/{numero}', [DocumentoController::class, 'show']);

@@ -27,9 +27,9 @@ final class Database
         return new self($e['userDB'], $e['passDB'], $e['hostBD']);
     }
 
-    public static function oyg(): self
+    public static function choferes(): self
     {
-        $c = Config::get('db.oyg');
+        $c = Config::get('db.choferes');
         return new self($c['user'], $c['pass'], $c['host']);
     }
 

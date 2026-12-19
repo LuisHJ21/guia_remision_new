@@ -36,10 +36,10 @@ final class ConfigCheck
         if (empty($c['empresas'])) {
             $p[] = 'No hay empresas configuradas';
         }
-        // Maestro de conductores OYG: opcional (empresas fuera del grupo no lo tienen), pero completo si se usa
-        $oyg = array_filter($c['db']['oyg'] ?? []);
-        foreach (['host' => 'OYG_DB_HOST', 'user' => 'OYG_DB_USER', 'pass' => 'OYG_DB_PASS'] as $k => $var) {
-            if ($oyg && ($c['db']['oyg'][$k] ?? '') === '') {
+        // Maestro de conductores: opcional (empresas fuera del grupo no lo tienen), pero completo si se usa
+        $choferes = array_filter($c['db']['choferes'] ?? []);
+        foreach (['host' => 'CHOFERES_DB_HOST', 'user' => 'CHOFERES_DB_USER', 'pass' => 'CHOFERES_DB_PASS'] as $k => $var) {
+            if ($choferes && ($c['db']['choferes'][$k] ?? '') === '') {
                 $p[] = "falta $var en config/.env";
             }
         }

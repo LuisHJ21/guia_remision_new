@@ -1,10 +1,12 @@
 import type {
+  ArticuloCatalogo,
   Chofer,
   Entidad,
   GuiaDetalle,
   GuiaForm,
   GuiaResumen,
   ResultadoTicket,
+  Serie,
   TipoGuia,
   Usuario,
 } from "../types";
@@ -26,7 +28,7 @@ export const api = {
     post<{ token: string; user: Usuario }>("/auth/login", body),
   me: () => get<Usuario>("/auth/me"),
 
-  series: () => get<{ series: string[]; aviso: string | null }>("/series"),
+  series: () => get<{ series: Serie[]; aviso: string | null }>("/series"),
   guias: (tipo: TipoGuia) => get<GuiaResumen[]>("/guias", { tipo }),
   guia: (tipo: TipoGuia, numguia: string) => get<GuiaDetalle>(g(tipo, numguia)),
   crearGuia: (form: GuiaForm) =>
@@ -56,6 +58,8 @@ export const api = {
     tipoProveedor: string;
   }) =>
     post<{ mensaje: string; entidad: Entidad | null }>("/proveedores", body),
+  articulos: (search: string) =>
+    get<ArticuloCatalogo[]>("/articulos", { search }),
   choferes: () => get<Chofer[]>("/choferes"),
   documento: (numero: string) =>
     get<{ existe: boolean; nombre: string; tipoDoc: string }>(

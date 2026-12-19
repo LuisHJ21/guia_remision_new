@@ -34,6 +34,7 @@ export interface GuiaForm {
   tipoguia: TipoGuia
   numguia: string
   serieguia: string
+  prefijoguia?: string // solo guías nuevas: prefijo_doc de la serie elegida
   fecregistro: string
   codmotivo: string
   descmotivo: string
@@ -99,6 +100,11 @@ export interface GuiaDetalle {
   qrUrl: string
 }
 
+export interface Serie {
+  serie: string
+  prefijo: string // prefijo_doc; vacío = se usa la letra del tipo de guía
+}
+
 export interface GuiaResumen {
   numguia: string
   tipo: TipoGuia
@@ -117,6 +123,9 @@ export interface Entidad {
   nombre: string
   extranjero?: boolean
 }
+
+/** Artículo registrado en la base de datos de la empresa. */
+export type ArticuloCatalogo = Pick<Articulo, 'codigo' | 'descripcion'>
 
 export interface Chofer {
   tipoDoc: string

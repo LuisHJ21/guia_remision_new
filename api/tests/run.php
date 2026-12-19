@@ -69,6 +69,8 @@ check('licencia corta inválida', isset($v->validate(['brevete' => 'Q123'] + $ba
 check('partida = llegada', isset($v->validate(['codubigeof' => '200501', 'dirllegada' => 'AV LOS DIAMANTES 1'] + $base)['dirllegada']));
 check('contenedor ISO 6346', isset($v->validate(['codpuerto' => 'PAI', 'ncontenedor' => 'ABC12'] + $base)['ncontenedor']));
 check('sin artículos', isset($v->validate(['articulos' => []] + $base)['articulos']));
+$cod = fn($c) => isset($v->validate(['articulos' => [['codigo' => $c] + $base['articulos'][0]]] + $base)['articulos.0.codigo']);
+check('código del bien: hasta 12 caracteres', !$cod('123456789012') && $cod('1234567890123') && $cod(''));
 
 $expo = ['codmotivo' => '09', 'tipodocdesti' => '0', 'nrodesti' => 'US12345', 'articulos' => [['dam' => '1/123-2026-40-123456'] + $base['articulos'][0]]] + $base;
 $e = $v->validate($expo);
@@ -94,6 +96,10 @@ check('guía transportista exige remitente', isset($v->validate(['nrorem' => '']
 echo "Otros\n";
 check('RUC válido', GuiaValidator::rucValido('20525512267') && GuiaValidator::rucValido('20100070970'));
 check('número de guía a 8 dígitos', GreModel::numeroOchoDigitos('001-123') === '001-00000123');
+check('número de guía con prefijo', GreModel::numeroOchoDigitos('EX1-00000001') === 'EX1-00000001');
+$gre = simplexml_load_string('<DespatchAdvice xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><cbc:ID>TEX1-00000001</cbc:ID><cbc:DespatchAdviceTypeCode>09</cbc:DespatchAdviceTypeCode><cac:DespatchSupplierParty><cac:Party><cac:PartyIdentification><cbc:ID>20525512267</cbc:ID></cac:PartyIdentification></cac:Party></cac:DespatchSupplierParty></DespatchAdvice>');
+check('nombre del archivo según el XML', GreModel::nombreSegunXml($gre) === '20525512267-09-TEX1-00000001');
+check('nombre según un XML sin datos no coincide con ninguna guía', GreModel::nombreSegunXml(new SimpleXMLElement('<a/>')) === '--');
 
 $token = JwtService::encode(['sub' => 'u1', 'empresa' => 'DEMO']);
 check('JWT ida y vuelta', JwtService::decode($token)['sub'] === 'u1');
@@ -126,7 +132,7 @@ unlink($tmp);
 check('env: lee valores con y sin comillas', App\core\Env::get('PRUEBA_A') === 'con espacio' && App\core\Env::get('PRUEBA_B') === 'sin_comillas');
 
 $emp = ['ruc' => '20525512267', 'razon' => 'X SAC', 'nombre' => 'X', 'direccion' => 'Av. 1', 'hostBD' => 'h', 'userDB' => 'u', 'passDB' => 'p'];
-$cfg = ['env' => 'development', 'empresas' => ['X' => $emp], 'db' => ['oyg' => ['host' => 'h', 'user' => 'u', 'pass' => 'p']],
+$cfg = ['env' => 'development', 'empresas' => ['X' => $emp], 'db' => ['choferes' => ['host' => 'h', 'user' => 'u', 'pass' => 'p']],
     'gre' => ['client_id' => 'test-1', 'usuario' => 'MODDATOS', 'token_url' => 'https://gre-test.x', 'api_url' => 'https://gre-test.x'],
     'jwt' => ['secret' => 'cambie-esta-clave', 'ttl' => 43200], 'debug' => false];
 check('config: válida en development', App\core\ConfigCheck::problemas($cfg) === []);
@@ -137,14 +143,20 @@ $ok = ['env' => 'production', 'empresas' => ['X' => $emp + ['client_id' => 'c1',
 check('config: JWT_TTL fuera de rango', count(App\core\ConfigCheck::problemas(['jwt' => ['secret' => 'x', 'ttl' => 0]] + $cfg)) === 1);
 check('config: production válida con credenciales reales', App\core\ConfigCheck::problemas($ok) === []);
 check('config: development rechaza URLs reales del OSE', count(App\core\ConfigCheck::problemas(['env' => 'development'] + $ok)) === 2);
-$sinOyg = $cfg; $sinOyg['db']['oyg'] = ['host' => '', 'user' => '', 'pass' => ''];
-check('config: maestro OYG opcional', App\core\ConfigCheck::problemas($sinOyg) === []);
-$sinOyg['db']['oyg']['host'] = 'h';
-check('config: maestro OYG incompleto', count(App\core\ConfigCheck::problemas($sinOyg)) === 2);
+$sinChoferes = $cfg; $sinChoferes['db']['choferes'] = ['host' => '', 'user' => '', 'pass' => ''];
+check('config: maestro de conductores opcional', App\core\ConfigCheck::problemas($sinChoferes) === []);
+$sinChoferes['db']['choferes']['host'] = 'h';
+check('config: maestro de conductores incompleto', count(App\core\ConfigCheck::problemas($sinChoferes)) === 2);
 
 $lim = new ReflectionMethod(App\core\Database::class, 'limpiarError');
 check('bd: ORA-06550 muestra el motivo PLS', $lim->invoke(null, "ORA-06550: line 1, column 7:\nPLS-00306: wrong number or types of arguments in call to 'USP_UPDATE_GUIA_REM'\nORA-06550: line 1, column 7:") === "PLS-00306: wrong number or types of arguments in call to 'USP_UPDATE_GUIA_REM'");
+$ser = [['NRO_SERIE' => '1', 'PREFIJO_DOC' => null], ['NRO_SERIE' => '3', 'PREFIJO_DOC' => 'TP']];
+$asig = fn($s, $p, $t = 'T') => App\controllers\GuiaController::serieAsignada($ser, ['tipoguia' => $t, 'serieguia' => $s, 'prefijoguia' => $p]);
+check('serie: acepta las asignadas, con y sin prefijo', $asig('1', '') && $asig('3', 'TP'));
+check('serie: prefijo T no vale en transportista, sin prefijo sí', !$asig('3', 'TP', 'V') && $asig('1', '', 'V'));
+check('serie: rechaza prefijo o serie ajenos', !$asig('1', 'TP') && !$asig('3', '') && !$asig('9', ''));
 check('bd: error de negocio sin prefijo ORA', $lim->invoke(null, "ORA-20001: Guía ya enviada\nORA-06512: at line 1") === 'Guía ya enviada');
+check('artículos: menos de 3 letras no consulta la BD', (new App\controllers\ArticuloController())->index(new Request('GET', '/articulos', ['search' => ' ab '], [], [])) === []);
 // Firma: certificado .pfx de prueba generado al vuelo (desechable)
 $cnf = tempnam(sys_get_temp_dir(), 'cnf');
 file_put_contents($cnf, "[req]\ndistinguished_name=dn\n[dn]\n");

@@ -1,4 +1,4 @@
-import type { Articulo, Errores, GuiaForm, TipoGuia } from '../types'
+import type { Articulo, Errores, GuiaForm, Serie, TipoGuia } from '../types'
 
 const local = (d = new Date()) => {
   const x = new Date(d.getTime() - d.getTimezoneOffset() * 60_000)
@@ -83,7 +83,7 @@ export const reglas = (f: GuiaForm) => {
     /** Compra / recojo: el destinatario se llama "proveedor". */
     esCompra: f.codmotivo === '02' || f.codmotivo === '07',
     requiereDescMotivo: esT && f.codmotivo === '13',
-    requiereFechaEntrega: publico && !!f.codmotivo && f.codmotivo !== '01',
+    requiereFechaEntrega: publico ,
     requiereDam: esT && (f.codmotivo === '08' || f.codmotivo === '09'),
     destinoExtranjero: esT && f.codmotivo === '09',
     /** Sin modalidad elegida aún no se sabe: no se exige (F3). En la guía transportista siempre. */
@@ -178,5 +178,8 @@ export const faltantes = (f: GuiaForm): Faltante[] => {
 
 export const erroresDe =(errors: Errores, seccion: string) =>
   Object.keys(errors).filter((k) => SECCIONES[seccion].some((c) => k === c || k.startsWith(`${c}.`))).length
+
+/** Series de este tipo de guía: se descartan las de prefijo que empieza con la letra del otro tipo (T/V). */
+export const seriesDe = (tipo: TipoGuia, series: Serie[]) => series.filter((s) => !s.prefijo.startsWith(tipo === 'T' ? 'V' : 'T'))
 
 export const numeroVisible = (tipo: string, numguia: string) => (numguia ? `${tipo}${numguia}` : '')

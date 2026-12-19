@@ -29,7 +29,7 @@ final class GuiaModel
                     trim(g.ticket_respuesta) ticket,
                     g.motivo_traslado, g.destinatario
                from guia g
-              where g.cod_usr = :usr and g.tipo_guia = :tipo and g.flag_estado = '1'
+              where trim(g.cod_usr) = trim(:usr) and g.tipo_guia = :tipo and g.flag_estado = '1'
               order by g.fec_registro desc",
             ['usr' => $usuario, 'tipo' => $tipo]
         );
@@ -93,9 +93,11 @@ final class GuiaModel
             $binds = self::bindsCabecera($d);
 
             if ($nueva) {
+                // Sin prefijo no se envía as_prefijo: sirve también para los usp que aún no lo tienen
+                $prefijo = ($d['prefijoguia'] ?? '') !== '' ? ['prefijo' => $d['prefijoguia']] : [];
                 $out = $db->call(
-                    'begin usp_save_guia_rem(:serie,:motivo_tras,:cliente,:destinatario,:nom_chofer,:apell_chofer,:brevete,:placa,:dir_destino,:t_doc_rel,:num_doc_rel,:ruc_doc_rel,:usr,:tran_prov,:obs,:fec_traslado,:mtc,:t_doc_chofer,:num_doc_chofer,:ubigeo_p,:ubigeo_d,:puerto,:contenedor,:precinto,:t_doc_destinatario,:ruc_destinatario,:tipo_transp,:dir_partida,:desc_motivo,:tipo_guia,:fec_emision,:pesobruto,:placa_carr,:mtc_carr,:marca_vehiculo,:fec_entrega,:resp_guia); end;',
-                    $binds + ['serie' => $d['serieguia'], 'usr' => $usuario],
+                    'begin usp_save_guia_rem(:serie,:motivo_tras,:cliente,:destinatario,:nom_chofer,:apell_chofer,:brevete,:placa,:dir_destino,:t_doc_rel,:num_doc_rel,:ruc_doc_rel,:usr,:tran_prov,:obs,:fec_traslado,:mtc,:t_doc_chofer,:num_doc_chofer,:ubigeo_p,:ubigeo_d,:puerto,:contenedor,:precinto,:t_doc_destinatario,:ruc_destinatario,:tipo_transp,:dir_partida,:desc_motivo,:tipo_guia,:fec_emision,:pesobruto,:placa_carr,:mtc_carr,:marca_vehiculo,:fec_entrega,' . ($prefijo ? 'as_prefijo=>:prefijo,' : '') . 'out_numguia=>:resp_guia); end;',
+                    $binds + ['serie' => $d['serieguia'], 'usr' => $usuario] + $prefijo,
                     ['resp_guia' => 16]
                 );
                 $numguia = $out['resp_guia'];

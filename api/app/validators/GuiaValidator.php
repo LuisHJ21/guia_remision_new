@@ -265,8 +265,10 @@ final class GuiaValidator
 
         foreach (array_values($articulos) as $i => $a) {
             $p = "articulos.$i.";
-            if ($this->vacio($a['codigo'] ?? '') || mb_strlen($a['codigo']) > 30) {
+            if ($this->vacio($a['codigo'] ?? '')) {
                 $this->error($p . 'codigo', 'Ingrese el código');
+            } elseif (mb_strlen($a['codigo']) > 12) { // guia_remision_item_detalle.cod_art es CHAR(12)
+                $this->error($p . 'codigo', 'El código admite hasta 12 caracteres');
             }
             if ($this->vacio($a['descripcion'] ?? '') || mb_strlen($a['descripcion']) > 500) {
                 $this->error($p . 'descripcion', 'Ingrese la descripción');

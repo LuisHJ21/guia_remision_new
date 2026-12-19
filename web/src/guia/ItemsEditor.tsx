@@ -6,6 +6,7 @@ import { useToast } from '../components/Toast'
 import { Button, Field, Input, cx } from '../components/ui'
 import { UNIDADES } from '../lib/catalogos'
 import type { Articulo, Errores } from '../types'
+import { ArticuloField } from './ArticuloField'
 import { nuevoArticulo } from './model'
 
 interface Props {
@@ -24,8 +25,9 @@ export function ItemsEditor({ items, onChange, errors, requiereDam, disabled }: 
   const [ayudaDam, setAyudaDam] = useState(false)
   const toast = useToast()
 
-  const set = (i: number, k: keyof Articulo, v: string) =>
-    onChange(items.map((a, j) => (j === i ? { ...a, [k]: v } : a)))
+  const setMany = (i: number, cambios: Partial<Articulo>) =>
+    onChange(items.map((a, j) => (j === i ? { ...a, ...cambios } : a)))
+  const set = (i: number, k: keyof Articulo, v: string) => setMany(i, { [k]: v })
 
   const totales = useMemo(
     () => ({ bultos: items.reduce((s, a) => s + num(a.bultositem), 0), cantidad: items.reduce((s, a) => s + num(a.cantidad), 0) }),
@@ -69,10 +71,10 @@ export function ItemsEditor({ items, onChange, errors, requiereDam, disabled }: 
 
           <div className="grid gap-3 sm:grid-cols-6 xl:grid-cols-12">
             <Field label="Código" required error={err(i, 'codigo')} className="sm:col-span-2 xl:col-span-2">
-              {(id, d) => <Input id={id} aria-describedby={d} aria-invalid={!!err(i, 'codigo')} value={a.codigo} maxLength={30} disabled={disabled} onChange={(e) => set(i, 'codigo', e.target.value)} />}
+              {(id, d) => <Input id={id} aria-describedby={d} aria-invalid={!!err(i, 'codigo')} value={a.codigo} maxLength={12} disabled={disabled} onChange={(e) => set(i, 'codigo', e.target.value)} />}
             </Field>
             <Field label="Descripción" required error={err(i, 'descripcion')} className="sm:col-span-4 xl:col-span-10">
-              {(id, d) => <Input id={id} aria-describedby={d} aria-invalid={!!err(i, 'descripcion')} value={a.descripcion} maxLength={500} disabled={disabled} onChange={(e) => set(i, 'descripcion', e.target.value)} />}
+              {(id, d) => <ArticuloField id={id} describedBy={d} invalid={!!err(i, 'descripcion')} value={a.descripcion} disabled={disabled} onChange={(v) => set(i, 'descripcion', v)} onPick={(o) => setMany(i, { codigo: o.codigo, descripcion: o.descripcion.toUpperCase() })} />}
             </Field>
 
             <Field label="Bultos" required error={err(i, 'bultositem')} className="sm:col-span-2 xl:col-span-2">
