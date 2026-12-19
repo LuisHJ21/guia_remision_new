@@ -1,5 +1,6 @@
 import type {
   ArticuloCatalogo,
+  Catalogos,
   Chofer,
   Entidad,
   GuiaDetalle,
@@ -60,6 +61,7 @@ export const api = {
     post<{ mensaje: string; entidad: Entidad | null }>("/proveedores", body),
   articulos: (search: string) =>
     get<ArticuloCatalogo[]>("/articulos", { search }),
+  catalogos: () => get<Catalogos>("/catalogos"),
   choferes: () => get<Chofer[]>("/choferes"),
   documento: (numero: string) =>
     get<{ existe: boolean; nombre: string; tipoDoc: string }>(

@@ -41,13 +41,12 @@ import {
   cx,
 } from "../components/ui";
 import {
-  MOTIVOS,
   PUERTOS,
-  TIPOS_DOC_FORM,
-  TIPOS_TRANSPORTE,
   UBIGEOS,
   docRelacionados,
+  tiposDocForm,
 } from "../lib/catalogos";
+import { useCatalogos } from "../lib/CatalogosContext";
 import type {
   Chofer,
   Entidad,
@@ -77,10 +76,6 @@ import {
 } from "./model";
 import { appConfig } from "../config";
 
-const MOTIVO_OPTS = MOTIVOS.map((m) => ({
-  id: m.id,
-  text: `${m.text} (${m.id})`,
-}));
 const PUERTO_OPTS = PUERTOS.map((p) => ({
   id: p.id,
   text: `${p.text} (${p.id})`,
@@ -119,6 +114,12 @@ const camposSerie = (s: Serie) => ({
 export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
   const toast = useToast();
   const { user } = useAuth();
+  const catalogos = useCatalogos();
+  const motivoOpts = useMemo(
+    () =>
+      catalogos.motivos.map((m) => ({ id: m.id, text: `${m.text} (${m.id})` })),
+    [catalogos],
+  );
   // Borrador por empresa y tipo: sobrevive a recargas, pestañas cerradas y al cambio Remitente/Transportista
   const claveBorrador = `gre_borrador_${user?.empresa.codigo}_${tipo}`;
   const [borrador] = useState<GuiaForm | null>(() => {
@@ -616,7 +617,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                         id={id}
                         describedBy={d}
                         value={f.codmotivo}
-                        options={MOTIVO_OPTS}
+                        options={motivoOpts}
                         invalid={!!errors.codmotivo}
                         clearable={false}
                         placeholder="Seleccione motivo"
@@ -643,10 +644,10 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                           : "border-slate-300",
                       )}
                     >
-                      {TIPOS_TRANSPORTE.map((t) => (
+                      {catalogos.tiposTransporte.map((t) => (
                         <label
                           key={t.id}
-                          className="grid min-h-11 cursor-pointer place-items-center rounded-md px-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 has-checked:bg-white has-checked:text-brand-800 has-checked:ring-1 has-checked:ring-slate-300 has-focus-visible:ring-2 has-focus-visible:ring-brand-500 desk:min-h-8"
+                          className="grid min-h-11 cursor-pointer place-items-center rounded-md px-2 text-center text-sm font-medium text-slate-600 transition hover:text-slate-900 has-checked:bg-white has-checked:text-brand-800 has-checked:ring-1 has-checked:ring-slate-300 has-focus-visible:ring-2 has-focus-visible:ring-brand-500 desk:min-h-8"
                         >
                           <input
                             type="radio"
@@ -658,7 +659,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                             onChange={() => set("codtrans", t.id)}
                             className="sr-only"
                           />
-                          {t.id === "01" ? "Público" : "Privado"}
+                          {t.text}
                         </label>
                       ))}
                     </div>
@@ -766,7 +767,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                       onChange={(e) => set("tipodocdesti", e.target.value)}
                     >
                       <option value="">—</option>
-                      {TIPOS_DOC_FORM.map((t) => (
+                      {tiposDocForm(catalogos.tiposDoc).map((t) => (
                         <option key={t.id} value={t.id}>
                           {t.text}
                         </option>
@@ -833,7 +834,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                       onChange={(e) => set("tdocrel", e.target.value)}
                     >
                       <option value="">Seleccione</option>
-                      {docRelacionados(tipo).map((o) => (
+                      {docRelacionados(catalogos.docRelacionados, tipo).map((o) => (
                         <option key={o.id} value={o.id}>
                           {o.text} ({o.id})
                         </option>
@@ -1217,7 +1218,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                     onChange={(e) => set("tipodocchofer", e.target.value)}
                   >
                     <option value="">Seleccione</option>
-                    {TIPOS_DOC_FORM.map((t) => (
+                    {tiposDocForm(catalogos.tiposDoc).map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.text}
                       </option>

@@ -4,6 +4,7 @@
 
 use App\controllers\ArticuloController;
 use App\controllers\AuthController;
+use App\controllers\CatalogoController;
 use App\controllers\DocumentoController;
 use App\controllers\GreController;
 use App\controllers\GuiaController;
@@ -34,6 +35,9 @@ $router->get('/choferes', [ProveedorController::class, 'choferes']);
 
 // Artículos (sugerencias al escribir los bienes)
 $router->get('/articulos', [ArticuloController::class, 'index']);
+
+// Catálogos del formulario (tipos de transporte y documento, motivos, documentos relacionados)
+$router->get('/catalogos', [CatalogoController::class, 'index']);
 
 // Consulta DNI / RUC
 $router->get('/documentos/{numero}', [DocumentoController::class, 'show']);

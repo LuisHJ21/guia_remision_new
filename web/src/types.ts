@@ -127,6 +127,22 @@ export interface Entidad {
 /** Artículo registrado en la base de datos de la empresa. */
 export type ArticuloCatalogo = Pick<Articulo, 'codigo' | 'descripcion'>
 
+export interface Opcion {
+  id: string
+  text: string
+}
+
+/** Catálogos de la base de datos de la empresa. */
+export interface Catalogos {
+  tiposTransporte: Opcion[]
+  tiposDoc: Opcion[]
+  motivos: Opcion[]
+  docRelacionados: (Opcion & { tipos: TipoGuia[] })[]
+  unidades: Opcion[]
+  /** Nombres de los catálogos sin datos. */
+  vacios: string[]
+}
+
 export interface Chofer {
   tipoDoc: string
   nroDoc: string

@@ -1,6 +1,7 @@
 import { QRCodeSVG } from 'qrcode.react'
 import type { ReactNode } from 'react'
-import { MOTIVOS, PUERTOS, TIPOS_DOC, docRelacionados, textoDe } from '../lib/catalogos'
+import { PUERTOS, docRelacionados, textoDe } from '../lib/catalogos'
+import { useCatalogos } from '../lib/CatalogosContext'
 import type { Empresa, GuiaDetalle } from '../types'
 import { numeroVisible } from './model'
 
@@ -85,6 +86,7 @@ const P = ({ l, v, b }: { l: string; v?: ReactNode; b?: boolean }) => (
 
 /** Representación impresa: réplica de PDF-02 (02/13 y demás), PDF-09 (exportación) y PDF-VV (transportista). */
 export function GuiaPrint({ detalle, empresa }: { detalle: GuiaDetalle; empresa: Empresa }) {
+  const catalogos = useCatalogos()
   const f = detalle.form
   const esT = f.tipoguia === 'T'
   const formato = !esT ? 'VV' : f.codmotivo === '09' ? '09' : '02'
@@ -112,7 +114,7 @@ export function GuiaPrint({ detalle, empresa }: { detalle: GuiaDetalle; empresa:
 
   const modalidad = f.codtrans === '01' ? 'PÚBLICO' : f.codtrans === '02' ? 'PRIVADO' : ''
   const chofer = `${f.nomchofer}  ${f.apechofer}`.trim()
-  const tdocChofer = textoDe(TIPOS_DOC, f.tipodocchofer)
+  const tdocChofer = textoDe(catalogos.tiposDoc, f.tipodocchofer)
   const vehiculo = f.mvehiculo || f.nplaca ? `${f.mvehiculo}  -  ${f.nplaca}` : ''
   const esCompra = f.codmotivo === '02'
 
@@ -170,7 +172,7 @@ export function GuiaPrint({ detalle, empresa }: { detalle: GuiaDetalle; empresa:
                 <div><P l="Ubigeo" v={f.codubigeop} /></div>
               </div>
               <div className="motivo">
-                <div><P l="Motivo Traslado" v={textoDe(MOTIVOS, f.codmotivo).toUpperCase()} b /></div>
+                <div><P l="Motivo Traslado" v={textoDe(catalogos.motivos, f.codmotivo).toUpperCase()} b /></div>
                 {f.descmotivo && (
                   <>
                     <div><p><span className="b">-</span></p></div>
@@ -266,7 +268,7 @@ export function GuiaPrint({ detalle, empresa }: { detalle: GuiaDetalle; empresa:
                 <div><P l="contenedor" v={f.ncontenedor} /></div>
               </div>
               <div className="fila">
-                <div><P l="documento relacionado" v={f.docrel ? textoDe(docRelacionados(f.tipoguia), f.tdocrel) : ''} /></div>
+                <div><P l="documento relacionado" v={f.docrel ? textoDe(docRelacionados(catalogos.docRelacionados, f.tipoguia), f.tdocrel) : ''} /></div>
                 <div><P l="Nro documento" v={f.docrel ? f.ndocrel : ''} /></div>
               </div>
             </div>

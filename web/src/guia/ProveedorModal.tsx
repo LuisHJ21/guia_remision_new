@@ -5,7 +5,8 @@ import { ApiError } from '../api/client'
 import { Modal } from '../components/Modal'
 import { useToast } from '../components/Toast'
 import { Button, Field, Input, Select } from '../components/ui'
-import { TIPOS_DOC_FORM, TIPOS_PROVEEDOR } from '../lib/catalogos'
+import { TIPOS_PROVEEDOR, tiposDocForm } from '../lib/catalogos'
+import { useCatalogos } from '../lib/CatalogosContext'
 import type { Entidad, Errores } from '../types'
 
 interface Props {
@@ -20,6 +21,7 @@ const vacio = { tipoDoc: '', nroDoc: '', nombre: '', tipoProveedor: '06' }
 /** Registro rápido de entidad (cliente/proveedor/transportista) con consulta DNI/RUC. */
 export function ProveedorModal({ open, tipoProveedor, onClose, onCreated }: Props) {
   const toast = useToast()
+  const { tiposDoc } = useCatalogos()
   const [d, setD] = useState(vacio)
   const [errors, setErrors] = useState<Errores>({})
   const [buscando, setBuscando] = useState(false)
@@ -114,7 +116,7 @@ export function ProveedorModal({ open, tipoProveedor, onClose, onCreated }: Prop
           {(id, desc) => (
             <Select id={id} aria-describedby={desc} aria-invalid={!!errors.tipoDoc} value={d.tipoDoc} onChange={(e) => set('tipoDoc', e.target.value)}>
               <option value="">Seleccione</option>
-              {TIPOS_DOC_FORM.map((t) => (
+              {tiposDocForm(tiposDoc).map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.text}
                 </option>

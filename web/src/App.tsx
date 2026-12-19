@@ -5,6 +5,7 @@ import { Spinner } from './components/ui'
 import { ToastProvider } from './components/Toast'
 import { GuiaPage } from './guia/GuiaPage'
 import { AppShell } from './layout/AppShell'
+import { CatalogosProvider } from './lib/CatalogosContext'
 import type { TipoGuia } from './types'
 
 function Root() {
@@ -27,8 +28,10 @@ function Root() {
 
   return (
     <AppShell tipo={tipo} onTipo={cambiar}>
-      {/* key: cada tipo de guía tiene su propio estado de formulario */}
-      <GuiaPage key={tipo} tipo={tipo} />
+      <CatalogosProvider>
+        {/* key: cada tipo de guía tiene su propio estado de formulario */}
+        <GuiaPage key={tipo} tipo={tipo} />
+      </CatalogosProvider>
     </AppShell>
   )
 }

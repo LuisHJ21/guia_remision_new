@@ -157,6 +157,9 @@ check('serie: prefijo T no vale en transportista, sin prefijo sí', !$asig('3', 
 check('serie: rechaza prefijo o serie ajenos', !$asig('1', 'TP') && !$asig('3', '') && !$asig('9', ''));
 check('bd: error de negocio sin prefijo ORA', $lim->invoke(null, "ORA-20001: Guía ya enviada\nORA-06512: at line 1") === 'Guía ya enviada');
 check('artículos: menos de 3 letras no consulta la BD', (new App\controllers\ArticuloController())->index(new Request('GET', '/articulos', ['search' => ' ab '], [], [])) === []);
+$cat = ['tiposTransporte' => [1], 'tiposDoc' => [1], 'motivos' => [1], 'docRelacionados' => [1], 'unidades' => [1]];
+check('catálogos: completos no avisan', App\controllers\CatalogoController::vacios($cat) === []);
+check('catálogos: detecta los que no tienen datos', App\controllers\CatalogoController::vacios(['motivos' => [], 'docRelacionados' => []] + $cat) === ['Motivos de traslado', 'Documentos relacionados']);
 // Firma: certificado .pfx de prueba generado al vuelo (desechable)
 $cnf = tempnam(sys_get_temp_dir(), 'cnf');
 file_put_contents($cnf, "[req]\ndistinguished_name=dn\n[dn]\n");

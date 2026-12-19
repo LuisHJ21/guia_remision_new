@@ -4,7 +4,8 @@ import { api } from '../api'
 import { ApiError } from '../api/client'
 import { Modal } from '../components/Modal'
 import { Badge, Button, Spinner, cx } from '../components/ui'
-import { MOTIVOS, textoDe } from '../lib/catalogos'
+import { textoDe } from '../lib/catalogos'
+import { useCatalogos } from '../lib/CatalogosContext'
 import type { GuiaResumen, TipoGuia } from '../types'
 import { numeroVisible } from './model'
 
@@ -30,6 +31,7 @@ interface Props {
 const estadoDe = (g: GuiaResumen): Exclude<Filtro, 'todas'> => (g.enviado ? 'enviadas' : g.ticket ? 'ticket' : 'pendientes')
 
 export function HistorialDrawer({ open, tipo, onClose, onEditar, onVer, version }: Props) {
+  const { motivos } = useCatalogos()
   const [guias, setGuias] = useState<GuiaResumen[] | null>(null)
   const [error, setError] = useState('')
   const [q, setQ] = useState('')
@@ -121,7 +123,7 @@ export function HistorialDrawer({ open, tipo, onClose, onEditar, onVer, version 
                   {estado === 'enviadas' ? <Badge tone="green">Aceptada</Badge> : estado === 'ticket' ? <Badge tone="amber">Ticket pendiente</Badge> : <Badge>No enviada</Badge>}
                 </div>
                 <p className="mt-0.5 truncate text-xs text-slate-500">
-                  {g.fechaEmision} · {g.tipo === 'T' ? textoDe(MOTIVOS, g.motivo) || g.motivo : 'Transportista'}
+                  {g.fechaEmision} · {g.tipo === 'T' ? textoDe(motivos, g.motivo) || g.motivo : 'Transportista'}
                   {g.destinatario && ` · ${g.destinatario}`}
                 </p>
               </div>

@@ -4,7 +4,7 @@ import { Combobox } from '../components/Combobox'
 import { Modal } from '../components/Modal'
 import { useToast } from '../components/Toast'
 import { Button, Field, Input, cx } from '../components/ui'
-import { UNIDADES } from '../lib/catalogos'
+import { useCatalogos } from '../lib/CatalogosContext'
 import type { Articulo, Errores } from '../types'
 import { ArticuloField } from './ArticuloField'
 import { nuevoArticulo } from './model'
@@ -17,13 +17,14 @@ interface Props {
   disabled?: boolean
 }
 
-const UNIDAD_OPTS = UNIDADES.map((u) => ({ id: u.id, text: `${u.id} · ${u.text}` }))
 const num = (v: string) => Number.parseFloat(v) || 0
 const fmt = (n: number) => n.toLocaleString('es-PE', { maximumFractionDigits: 3 })
 
 export function ItemsEditor({ items, onChange, errors, requiereDam, disabled }: Props) {
   const [ayudaDam, setAyudaDam] = useState(false)
   const toast = useToast()
+  const { unidades } = useCatalogos()
+  const unidadOpts = useMemo(() => unidades.map((u) => ({ id: u.id, text: `${u.id} · ${u.text}` })), [unidades])
 
   const setMany = (i: number, cambios: Partial<Articulo>) =>
     onChange(items.map((a, j) => (j === i ? { ...a, ...cambios } : a)))
@@ -81,13 +82,13 @@ export function ItemsEditor({ items, onChange, errors, requiereDam, disabled }: 
               {(id, d) => <Input id={id} aria-describedby={d} aria-invalid={!!err(i, 'bultositem')} type="number" min="0" step="any" inputMode="decimal" value={a.bultositem} disabled={disabled} onChange={(e) => set(i, 'bultositem', e.target.value)} />}
             </Field>
             <Field label="U.M. bultos" className="sm:col-span-4 xl:col-span-3">
-              {(id, d) => <Combobox id={id} describedBy={d} value={a.unidad2} options={UNIDAD_OPTS} disabled={disabled} onChange={(o) => set(i, 'unidad2', o?.id ?? '')} />}
+              {(id, d) => <Combobox id={id} describedBy={d} value={a.unidad2} options={unidadOpts} disabled={disabled} onChange={(o) => set(i, 'unidad2', o?.id ?? '')} />}
             </Field>
             <Field label="Cantidad / peso" required error={err(i, 'cantidad')} className="sm:col-span-2 xl:col-span-2">
               {(id, d) => <Input id={id} aria-describedby={d} aria-invalid={!!err(i, 'cantidad')} type="number" min="0" step="any" inputMode="decimal" value={a.cantidad} disabled={disabled} onChange={(e) => set(i, 'cantidad', e.target.value)} />}
             </Field>
             <Field label="U.M. cantidad" required error={err(i, 'unidad')} className={cx('sm:col-span-4', requiereDam ? 'xl:col-span-2' : 'xl:col-span-5')}>
-              {(id, d) => <Combobox id={id} describedBy={d} value={a.unidad} options={UNIDAD_OPTS} invalid={!!err(i, 'unidad')} disabled={disabled} onChange={(o) => set(i, 'unidad', o?.id ?? '')} />}
+              {(id, d) => <Combobox id={id} describedBy={d} value={a.unidad} options={unidadOpts} invalid={!!err(i, 'unidad')} disabled={disabled} onChange={(o) => set(i, 'unidad', o?.id ?? '')} />}
             </Field>
             {requiereDam && (
               <Field
