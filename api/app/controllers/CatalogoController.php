@@ -13,6 +13,8 @@ final class CatalogoController
         'motivos' => 'Motivos de traslado',
         'docRelacionados' => 'Documentos relacionados',
         'unidades' => 'Unidades de medida',
+        'puertos' => 'Puertos',
+        'ubigeos' => 'Ubigeos',
     ];
 
     public function index(Request $request): array

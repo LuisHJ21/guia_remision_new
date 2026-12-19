@@ -41,8 +41,6 @@ import {
   cx,
 } from "../components/ui";
 import {
-  PUERTOS,
-  UBIGEOS,
   docRelacionados,
   tiposDocForm,
 } from "../lib/catalogos";
@@ -76,10 +74,6 @@ import {
 } from "./model";
 import { appConfig } from "../config";
 
-const PUERTO_OPTS = PUERTOS.map((p) => ({
-  id: p.id,
-  text: `${p.text} (${p.id})`,
-}));
 const soloAlfanum = (v: string) => v.toUpperCase().replace(/[^A-Z0-9]/g, "");
 
 type Rol = "cliente" | "remitente" | "destinatario" | "transportista";
@@ -118,6 +112,11 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
   const motivoOpts = useMemo(
     () =>
       catalogos.motivos.map((m) => ({ id: m.id, text: `${m.text} (${m.id})` })),
+    [catalogos],
+  );
+  const puertoOpts = useMemo(
+    () =>
+      catalogos.puertos.map((p) => ({ id: p.id, text: `${p.text} (${p.id})` })),
     [catalogos],
   );
   // Borrador por empresa y tipo: sobrevive a recargas, pestañas cerradas y al cambio Remitente/Transportista
@@ -994,7 +993,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                       id={id}
                       describedBy={d}
                       value={f.codpuerto}
-                      options={PUERTO_OPTS}
+                      options={puertoOpts}
                       placeholder="Sin puerto"
                       onChange={(o) => set("codpuerto", o?.id ?? "")}
                     />
@@ -1340,7 +1339,7 @@ export function GuiaPage({ tipo }: { tipo: TipoGuia }) {
                         id={id}
                         describedBy={d}
                         value={f[ub]}
-                        options={UBIGEOS}
+                        options={catalogos.ubigeos}
                         invalid={!!errors[ub]}
                         placeholder="Buscar distrito…"
                         onChange={(o) => set(ub, o?.id ?? "")}

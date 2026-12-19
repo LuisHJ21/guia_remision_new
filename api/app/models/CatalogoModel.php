@@ -39,6 +39,16 @@ final class CatalogoModel
                                               from presentacion_articulos t
                                              where t.estado = '1'
                                              order by t.cod_presentacion"),
+            // Los puertos extranjeros no tienen código SUNAT (catálogo 63)
+            'puertos' => self::lista($db, "select t.cod_puerto as id, t.descr_puerto as text
+                                             from fl_puertos t
+                                            where trim(t.cod_puerto) is not null
+                                              and t.flag_estado = '1'
+                                            order by t.descr_puerto"),
+            'ubigeos' => self::lista($db, "select t.cod_distr as id,
+                                                  trim(t.desc_distr) || ' - ' || trim(t.desc_prov) || ' - ' || trim(replace(t.desc_dpto, 'DEPARTAMENTO ')) as text
+                                             from rrhh_ubigeo_rtps t
+                                            order by t.cod_distr"),
         ];
     }
 

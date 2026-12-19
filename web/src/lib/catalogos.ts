@@ -1,8 +1,4 @@
-import catalogos from '../data/catalogos.json'
-import ubigeosRaw from '../data/ubigeos.json'
 import type { Catalogos, Opcion, TipoGuia } from '../types'
-
-export const PUERTOS: Opcion[] = catalogos.puertos
 
 /** Tipos de documento para formularios: nombres llanos y los más usados primero (la impresión usa el texto de la BD). */
 const NOMBRE_DOC: Record<string, string> = {
@@ -23,7 +19,6 @@ export const tiposDocForm = (tiposDoc: Opcion[]): Opcion[] =>
   Object.entries(NOMBRE_DOC)
     .filter(([id]) => tiposDoc.some((t) => t.id === id))
     .map(([id, text]) => ({ id, text }))
-export const UBIGEOS: Opcion[] = (ubigeosRaw as [string, string][]).map(([id, text]) => ({ id, text }))
 
 /** Documentos relacionados permitidos según el tipo de guía (catálogo 61). */
 export const docRelacionados = (lista: Catalogos['docRelacionados'], tipo: TipoGuia): Opcion[] =>

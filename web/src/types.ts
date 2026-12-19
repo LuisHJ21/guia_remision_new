@@ -139,6 +139,8 @@ export interface Catalogos {
   motivos: Opcion[]
   docRelacionados: (Opcion & { tipos: TipoGuia[] })[]
   unidades: Opcion[]
+  puertos: Opcion[]
+  ubigeos: Opcion[]
   /** Nombres de los catálogos sin datos. */
   vacios: string[]
 }

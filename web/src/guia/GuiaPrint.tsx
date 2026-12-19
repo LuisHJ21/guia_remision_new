@@ -1,6 +1,6 @@
 import { QRCodeSVG } from 'qrcode.react'
 import type { ReactNode } from 'react'
-import { PUERTOS, docRelacionados, textoDe } from '../lib/catalogos'
+import { docRelacionados, textoDe } from '../lib/catalogos'
 import { useCatalogos } from '../lib/CatalogosContext'
 import type { Empresa, GuiaDetalle } from '../types'
 import { numeroVisible } from './model'
@@ -264,7 +264,7 @@ export function GuiaPrint({ detalle, empresa }: { detalle: GuiaDetalle; empresa:
               </div>
               <div className="fila">
                 <div><P l="precinto" v={f.nprecinto} /></div>
-                <div><P l="puerto" v={f.codpuerto && textoDe(PUERTOS, f.codpuerto)} /></div>
+                <div><P l="puerto" v={f.codpuerto && textoDe(catalogos.puertos, f.codpuerto)} /></div>
                 <div><P l="contenedor" v={f.ncontenedor} /></div>
               </div>
               <div className="fila">
